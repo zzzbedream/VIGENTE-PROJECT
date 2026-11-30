@@ -1,5 +1,10 @@
 # Margin Controller — Vigente Protocol
 
+> **Note, 30 November 2026.** Current addresses live in the
+> [root README](../../README.md#what-is-live-right-now). The table below predates the current
+> controller (`CCQDYAIN…NYJ6`, deployed 2026-10-28): the instance it calls "active",
+> `CAH2BHAE…C75W`, is now the previous one, still live.
+
 Collateralized credit where the **LTV is per-user, set by on-chain reputation**.
 The controller composes three REAL testnet integrations — it does not reinvent
 the pool or the oracle:

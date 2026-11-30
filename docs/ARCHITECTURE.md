@@ -1,5 +1,12 @@
 # Vigente Protocol — Architecture
 
+> **Historical document — note added 30 November 2026.** Written for an SCF submission (first
+> version May 2026, last updated 18 October 2026). It predates the current margin controller and
+> the listing of a tokenized T-bill as collateral, and some statements here are superseded. The
+> current state is in the [README](../README.md) and at the top of
+> [`audit/12_FINDINGS_CLOSED.md`](../audit/12_FINDINGS_CLOSED.md); where they disagree with this
+> file, they are right.
+
 > Complete pre-submission architecture per SCF Build criteria: *"Your technical architecture must already be complete at the time of application."*
 
 ---

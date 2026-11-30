@@ -1,5 +1,12 @@
 # Vigente Protocol — Threat Model & Risk Mitigation
 
+> **Historical document — note added 30 November 2026.** Written for an SCF submission (May 2026,
+> last updated 16 August 2026). Its test count is from that submission, it does not cover the
+> margin controller, and several mitigations it cites live in `archive/`. The current state and
+> the open findings are in the [README](../README.md) and at
+> the top of [`audit/12_FINDINGS_CLOSED.md`](../audit/12_FINDINGS_CLOSED.md); where they disagree
+> with this file, they are right.
+
 > *Every claim in this document is verifiable. Each mitigation links to the
 > code that implements it and the test (or live testnet transaction) that
 > validates it.*

@@ -1,5 +1,10 @@
 # Contracts
 
+> **Note, 30 November 2026.** Current addresses live in the
+> [root README](../README.md#what-is-live-right-now). The table below predates the current
+> margin controller (`CCQDYAIN…NYJ6`, deployed 2026-10-28): `CAH2BHAE…C75W` is the previous
+> instance, still live.
+
 Four Soroban crates. **Each is a standalone crate — there is no Cargo workspace**, so build and
 test them individually.
 

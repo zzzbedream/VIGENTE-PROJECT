@@ -188,12 +188,18 @@ built by then; the list was behind the code.)*
 - **Issuer-freeze handling and bad-debt cover on-chain.** Written and tested; not deployed.
 - **Anything signed with an issuer.** What exists with Etherfuse is an organisation approved in
   their sandbox, created by accepting their online terms. Nothing has been signed for production.
-- **dApp** — contracts and CLI only.
+- **A borrowing interface.** The web app scores an account and mints a reputation badge.
+  Depositing, borrowing and repaying are contract calls and CLI only.
+- **Repayments feeding the score.** Today the score is computed off-chain from the account's
+  on-chain history; repaying a loan does not raise a borrower's limit yet.
 - **An independent audit.** The security review to date was internal — the author's own,
   AI-assisted — with findings remediated on-chain. The full register, including open items
   found on 2026-09-02, is in [`audit/10_SECURITY_REVIEW_REPORT.md`](audit/10_SECURITY_REVIEW_REPORT.md);
   the post-mortem of the 2026 Blend incidents and of our own findings is in
   [`audit/11_POSTMORTEM.md`](audit/11_POSTMORTEM.md) · [`audit/12_FINDINGS_CLOSED.md`](audit/12_FINDINGS_CLOSED.md).
+  Open as of 25 November 2026: **H-03** (deviation guard), **M-07** (single-key admin) and a
+  check of the tier ladder against the pool's reserve factors, opened on 9 November; **M-01**
+  and **M-05** are half closed. The current state of each is at the top of `audit/12`.
 - **Mainnet** — testnet by design, until that independent audit exists.
 - **External users** — every account here is ours or a labelled synthetic. No TVL.
 
@@ -215,6 +221,9 @@ done
 ```
 
 Use `-j 1` on memory-constrained machines; default parallelism can exhaust the compiler.
+
+Last full run, 25 November 2026: **192 tests** across the three contracts — controller 99,
+aggregator 43, badge 45 + 5 smoke.
 
 ```bash
 cd web && npm install && cp .env.local.example .env.local && npm run dev
@@ -256,7 +265,7 @@ live ABI: [`docs/integration/abi-v3.json`](docs/integration/abi-v3.json) · comp
 
 ## Team, license, disclosure
 
-Founder-led. Roles and the honest authorship distribution in [`docs/TEAM.md`](docs/TEAM.md) —
+Two people: a founder and a CTO. Roles and the honest authorship distribution in [`docs/TEAM.md`](docs/TEAM.md) —
 verify with `git shortlog -sne --all`. Contact: zzzbedream@gmail.com ·
 X: [@vigenteprotocol](https://x.com/vigenteprotocol) · Site: [vigenteprotocol.tech](https://vigenteprotocol.tech)
 
