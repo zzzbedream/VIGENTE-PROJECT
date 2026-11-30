@@ -75,14 +75,14 @@ export default function OpengraphImage() {
             }}
           >
             Borrow against tokenized T-bills and stablecoins instead of
-            selling them. Each borrower&apos;s limit comes from their on-chain
-            repayment history.
+            selling them. Each borrower&apos;s limit comes from an on-chain
+            reputation score.
           </div>
         </div>
 
         {/* Bottom: honest stats */}
         <div style={{ display: "flex", gap: 64, alignItems: "flex-end" }}>
-          <Stat number="60 · 75 · 85%" label="LTV by repayment history" />
+          <Stat number="60 · 75 · 85%" label="LTV by reputation tier" />
           <Stat number="48 h" label="timelock on price routes" />
           <Stat number="3" label="contracts in the protocol" />
           <div
