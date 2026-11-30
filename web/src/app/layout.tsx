@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     template: "%s · Vigente Protocol",
   },
   description:
-    "Credit infrastructure on Stellar Soroban: holders of tokenized T-bills and stablecoins borrow against them instead of selling. Each borrower's limit comes from their on-chain repayment history. Built for platforms and payment operators. Testnet only.",
+    "Credit infrastructure on Stellar Soroban: holders of tokenized T-bills and stablecoins borrow against them instead of selling. Each borrower's limit comes from an on-chain reputation score. Built for platforms and payment operators. Testnet only.",
   keywords: [
     "Stellar",
     "Soroban",
@@ -66,7 +66,7 @@ export const metadata: Metadata = {
     siteName: "Vigente Protocol",
     title: "Vigente Protocol — credit infrastructure for tokenized assets on Stellar",
     description:
-      "Borrow against tokenized T-bills and stablecoins instead of selling them. Each borrower's limit comes from their on-chain repayment history. Built for platforms and payment operators. Live on testnet; no external audit yet.",
+      "Borrow against tokenized T-bills and stablecoins instead of selling them. Each borrower's limit comes from an on-chain reputation score. Built for platforms and payment operators. Live on testnet; no external audit yet.",
     url: SITE_URL,
     // Alineado con <html lang>: la landing abre en ingles. Antes decia es_419
     // mientras el documento declaraba `en`.
@@ -78,7 +78,7 @@ export const metadata: Metadata = {
     creator: "@vigenteprotocol",
     title: "Vigente Protocol — credit infrastructure for tokenized assets on Stellar",
     description:
-      "Borrow against tokenized T-bills and stablecoins instead of selling them. Limits come from on-chain repayment history. Live on Stellar testnet; no external audit yet.",
+      "Borrow against tokenized T-bills and stablecoins instead of selling them. Limits come from an on-chain reputation score. Live on Stellar testnet; no external audit yet.",
   },
 };
 
