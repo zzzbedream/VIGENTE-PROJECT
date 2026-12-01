@@ -3,21 +3,38 @@
 ![Network](https://img.shields.io/badge/stellar-testnet-blue) ![Pool](https://img.shields.io/badge/own%20pool-active-22c55e) ![Oracle](https://img.shields.io/badge/oracle-3--of--5%20threshold-22c55e) ![License](https://img.shields.io/badge/license-MIT-purple)
 
 **Borrow against a tokenized asset instead of selling it — with a credit limit set by your
-on-chain history, not by a flat 150% rule that ignores it.**
+on-chain history, not by one ratio per asset that ignores who is borrowing.**
 
 **Who it is for.** Platforms and payment operators that hold tokenized assets, or serve users who
 do: they integrate the credit engine instead of building one. **Testnet only** — no external
 audit, no mainnet, no outside users yet. What is and is not built is listed
 [below](#what-does-not-exist-yet).
 
-## The problem, in three lines
+## The problem
 
 Someone holding a tokenized treasury bill who needs cash today has one option: **sell**. They
 lose the yield and they lose the position, permanently, to solve a temporary liquidity need.
 
 Lending markets could solve this, but on-chain lending has no memory: every borrower posts the
-same over-collateralization whether they have repaid fifty loans or none. **The information
-that would make credit cheaper exists on the ledger and nothing reads it.**
+same over-collateralization, whatever their history. **The information that would make credit
+cheaper exists on the ledger and nothing reads it.**
+
+**On Stellar the gap is measurable.** Tokenized real-world assets on the network passed
+US$ 5 billion in early November 2026 ([SDF, Q3 2026 report](https://stellar.org/blog/foundation-news/q3-2026-the-rail-put-to-work)).
+In October, RedStone found about 0.1 % of the US$ 3.56 billion it tracked working as collateral.
+The one live lender it found, Templar (which takes Stellar assets over a bridge to NEAR), had
+US$ 100,000 of USDC supplied in its CETES market and US$ 34 borrowed
+([RedStone research, October 2026](https://redstone.finance/research/next-phase-rwa-stellar-2026/)).
+Lenders exist; borrowers do not reach them.
+
+Read-only reads of three lending pools on mainnet, 30 November 2026: the YieldBlox pool on Blend
+([`CCCCIQSD…YFS`](https://stellar.expert/explorer/public/contract/CCCCIQSDILITHMM7PBSLVDT5MISSY7R26MNZXCX4H7J5JQ5FPIYOGYFS))
+held about 31,000 CETES at a 0 % collateral factor, with borrowing disabled (status 3, on ice);
+a pool on BLNT, a fork of Blend, that lists CETES at 60 %
+([`CAUTPSQD…VF4D`](https://stellar.expert/explorer/public/contract/CAUTPSQDAJEUV5XEU3EXFVYRGDJLEJGVTFJCFZCSPTDCREAMZ573VF4D))
+is active and held none; a Blend pool that lists it at 80 %
+([`CADR6Q2U…TQVY`](https://stellar.expert/explorer/public/contract/CADR6Q2UOCDJAGXMAB2E6SRT35STLZ2IGLZUCXJQG7TC2LNKCU5RTQVY))
+is still in setup and held none.
 
 ## What is live right now
 
@@ -168,21 +185,28 @@ to a feed we operate. Full design, including the off-chain half and the trust bo
 
 This section is what makes the rest of the document credible.
 
-*(Updated 25 November 2026. Until then this list still said liquidation seized the whole
-position, that there was no per-user cap and that collateral was XLM only. All three had been
-built by then; the list was behind the code.)*
+*(Updated 25 and 30 November 2026. Before 25 November this list still said liquidation seized
+the whole position, that there was no per-user cap and that collateral was XLM only. All three
+had been built by then; the list was behind the code.)*
 
 - **Origination fee module** — `borrow` disburses the full amount, no deduction.
 - **A loan in pesos.** The controller that lends a peso token is deployed and configured; its
   reserve is not active and no loan has been made.
 - **A liquidation on the current controller.** Liquidation is proportional — at most half the
-  debt per call, and the rest of the collateral stays with the borrower — and a partial
-  liquidation ran on testnet on the previous instance
+  debt per call, and the rest of the collateral stays with the borrower, unless the position is
+  insolvent: then all of its collateral is seized and the remaining debt is recorded as bad
+  debt — and a partial liquidation ran on testnet on the previous instance
   ([`2f4eae27`](https://stellar.expert/explorer/testnet/tx/2f4eae27e7ba653c9bb12e82c6d9f079d2e667304c6f6904c80b36a2d5f3f7c4):
   health went from 99 to 120). None has run on the current one.
 - **Third-party tokenized assets beyond one issuer's sandbox.** CETES from the Etherfuse sandbox
-  is listed, priced and used as collateral on testnet. The other tokenized asset in the pool is a
-  test vault share we issued ourselves.
+  is listed as collateral on testnet, and was priced and used as collateral until the testnet
+  price feed for the Mexican peso went down (next item). The other tokenized asset in the pool is
+  a test vault share we issued ourselves.
+- **Collateral pricing on testnet, today.** As of 30 November 2026 only USDC prices through the
+  pool's oracle. CETES returns no price because the testnet FX feed stopped publishing the peso;
+  a fallback route is queued and can be applied. XLM fails with an error we have not diagnosed
+  yet, and the test vault share is past its validity window. Until this is fixed, no new loan
+  can be opened — ours included.
 - **A production fiat-ramp client.** A sandbox client runs on-ramp orders and a swap; idempotent
   retries and webhook verification are not built.
 - **Issuer-freeze handling and bad-debt cover on-chain.** Written and tested; not deployed.
@@ -190,6 +214,9 @@ built by then; the list was behind the code.)*
   their sandbox, created by accepting their online terms. Nothing has been signed for production.
 - **A borrowing interface.** The web app scores an account and mints a reputation badge.
   Depositing, borrowing and repaying are contract calls and CLI only.
+- **Server-side scoring for the badge.** The score and account age the badge signs are computed
+  in the browser today and are not re-checked on the server; moving both to the server is the
+  first item of the open-testnet work.
 - **Repayments feeding the score.** Today the score is computed off-chain from the account's
   on-chain history; repaying a loan does not raise a borrower's limit yet.
 - **An independent audit.** The security review to date was internal — the author's own,
@@ -232,14 +259,18 @@ npm run validate-t1     # JSON status report for reviewers
 
 ## Status and roadmap
 
-**Stellar testnet.** The credit cycle runs end to end on our own pool with our own oracle;
-evidence above and in [`audit/08_POOL_ACTIVATION.md`](audit/08_POOL_ACTIVATION.md).
+**Stellar testnet.** The credit cycle has run end to end on our own pool with our own oracle;
+evidence above and in [`audit/08_POOL_ACTIVATION.md`](audit/08_POOL_ACTIVATION.md). New loans are
+paused until collateral pricing on testnet is restored.
 
 Built since this section was first written, without funding: proportional liquidation,
 per-user caps, custody property tests, the first tokenized asset listed and priced, and a
-sandbox ramp client. Still ahead, in order: **a first pilot platform** — a named platform or
-payment operator running the engine on testnet for its own users or treasury · **the rest of
-the integration** (fee module, production ramp client, monitoring plan) · **capped mainnet**,
+sandbox ramp client. Still ahead, in order: **an open testnet** (in progress) — an outside
+developer gets a test badge and test collateral, borrows and repays using only a public guide
+and a TypeScript integration kit, and a loan repaid in full raises the borrower's score ·
+**a first pilot platform** — a named platform or payment operator running the engine on
+testnet for its own users or treasury · **the rest of the integration** (fee module,
+production ramp client, monitoring plan) · **capped mainnet**,
 only after an independent audit (multisig and timelock, a redesigned price guard, and a pilot
 that publishes repayment rate **by reputation band** — the number that validates or refutes
 the whole thesis).

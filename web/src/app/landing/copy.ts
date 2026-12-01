@@ -16,12 +16,18 @@
  *    aggregator + our own isolated Blend pool (status 0) with the margin
  *    controller on top, all on testnet. Evidence: audit/08_POOL_ACTIVATION.md.
  *    The `reference-vault` is ARCHIVED — never present it as live.
- *  - Demo parameters are labeled as pilot-calibration estimates.
+ *  - Demo LTVs are the testnet contract tiers (60/75/85% at scores 300/550/800);
+ *    the rate is the pool rate (utilization). No reputation-based rate is
+ *    claimed: it is not built.
+ *  - Reputation today = account history, scored off-chain and signed 3 of 5
+ *    (on testnet all five keys run on our server). Repayments do not feed the
+ *    score yet: say "on-chain reputation", never "repayment history" as a fact.
  *  - RedStone is NOT in the stack: they have sent nothing. The pool's immutable
  *    oracle slot holds OUR aggregator, which routes to Reflector. Copy claiming
  *    a "RedStone oracle" was false and was removed on 2026-08-16 — do not
  *    reintroduce it without a signed relationship and an on-chain route.
- *  - Roadmap phase 5 ("the wallet, on chain") is vision, deliberately undated.
+ *  - Roadmap phases are undated; mainnet appears only after an external audit.
+ *    The former vision phase ("the wallet, on chain") was removed on 2026-11-30.
  */
 
 export type Lang = "es" | "en";
@@ -57,24 +63,24 @@ const es = {
     },
     {
       title: "el mismo colateral no vale lo mismo para todos.",
-      sub: "sobrecolateralizar al 150% trata igual al que nunca falló y al que llega hoy. vigente lee la reputación on-chain del prestatario y ajusta su LTV — 85%, 75% o 60% — sin que el mercado de préstamos tenga que enterarse del score.",
+      sub: "un mismo ratio de colateral por activo trata igual al que nunca falló y al que llega hoy. vigente lee la reputación on-chain del prestatario y ajusta su LTV — 85%, 75% o 60% — sin que el mercado de préstamos tenga que enterarse del score.",
     },
     {
       title: "reputación de crédito, legible por cualquier contrato.",
-      sub: "un badge soulbound emitido con umbral 3-de-5 verificado en cadena. tu plataforma lo lee sin pedir permiso, sin registrarse y sin token. los impagos quedan grabados de forma inmutable.",
+      sub: "un badge soulbound emitido con umbral 3-de-5 verificado en cadena. tu plataforma lo lee sin pedir permiso, sin registrarse y sin token. un impago que reporte un contrato de préstamo autorizado queda grabado para siempre.",
     },
   ] as HeroVariant[],
 
   demoTitle: "simulador de posición",
   demoCollateral: "colateral depositado",
   demoBorrow: "préstamo disponible",
-  demoRate: "ajuste de tasa",
+  demoRate: "tasa",
   demoNote:
-    "los LTV y los cortes de score son los que hoy devuelve get_tier_ltv en el margin controller desplegado en testnet. el ajuste de tasa sí es ilustrativo: la tasa la fija la utilización del pool, y calibrarla es parte del piloto.",
+    "los LTV y los cortes de score son los que hoy devuelve get_tier_ltv en el margin controller desplegado en testnet. la tasa la fija la utilización del pool; una tasa por reputación no está construida.",
   tiers: [
-    { label: "nuevo · score ≥300", ltv: 0.6, rate: "tasa base" },
-    { label: "establecido · ≥550", ltv: 0.75, rate: "−1.5 pt" },
-    { label: "probado · ≥800", ltv: 0.85, rate: "−3.0 pt" },
+    { label: "nuevo · score ≥300", ltv: 0.6, rate: "tasa del pool" },
+    { label: "establecido · ≥550", ltv: 0.75, rate: "tasa del pool" },
+    { label: "probado · ≥800", ltv: 0.85, rate: "tasa del pool" },
   ] as TierDef[],
 
   strip1: "contratos verificables · testnet en vivo",
@@ -88,7 +94,7 @@ const es = {
     {
       num: "01",
       title: "deposita colateral",
-      body: "USDC, XLM o activos del mundo real tokenizados (p. ej. tesoros). queda bloqueado en un contrato público en stellar que cualquiera puede auditar.",
+      body: "XLM o un bono de gobierno tokenizado (en testnet, CETES). queda bloqueado en un contrato público en stellar que cualquiera puede auditar.",
     },
     {
       num: "02",
@@ -97,22 +103,22 @@ const es = {
     },
     {
       num: "03",
-      title: "tu reputación mejora tus condiciones",
-      body: "repagos puntuales — y, si tú lo autorizas, datos verificados de ingreso o remesas — suben tu LTV y bajan tu tasa con el tiempo.",
+      title: "tu reputación fija tu límite",
+      body: "tu LTV — 60, 75 u 85 %, o ninguno bajo el tramo más bajo — depende de tu reputación en cadena. hoy se calcula con la historia de tu cuenta en stellar; lo próximo es que los préstamos pagados completos cuenten para subirla.",
     },
   ],
 
   diffTitle: "no es un CDP genérico",
   diffColCdp: "CDP típico",
   diffBody1:
-    "en un protocolo de préstamo estándar, todos reciben el mismo trato: mismo LTV, misma tasa, sin importar cuántas veces hayas repagado bien. tu historial no vale nada.",
+    "en un protocolo de préstamo estándar, todos reciben el mismo trato: el mismo LTV por el mismo colateral, seas quien seas. tu historial no vale nada.",
   diffBody2:
-    "vigente añade una capa de reputación sobre el pool: tu comportamiento — verificable on-chain, enriquecible con datos off-chain que tú consientes — se traduce directamente en más préstamo por unidad de colateral y mejor tasa.",
+    "vigente añade una capa de reputación sobre el pool: tu reputación en cadena decide cuánto puedes pedir contra tu colateral. la tasa, por ahora, la fija la utilización del pool.",
   diffRows: [
     { label: "LTV", cdp: "fijo, igual para todos", vig: "dinámico, por reputación" },
-    { label: "tasa", cdp: "solo utilización", vig: "mejora con historial" },
+    { label: "tasa", cdp: "solo utilización", vig: "la del pool, por ahora" },
     { label: "tu historial", cdp: "no cuenta", vig: "es el activo central" },
-    { label: "datos off-chain", cdp: "no existen", vig: "opcionales, con consentimiento" },
+    { label: "datos off-chain", cdp: "no existen", vig: "en el roadmap, con consentimiento" },
   ],
 
   whoTitle: "para quién es",
@@ -130,12 +136,12 @@ const es = {
     {
       tag: "emisor de activos tokenizados",
       title: "quien emite el bono y quiere que sirva de garantía",
-      body: "hay más de 3.000 millones de dólares en activos del mundo real tokenizados en stellar, y poco más de 2 millones aceptados como colateral en mercados de préstamo (redstone, ago-2026). tu instrumento no está quieto porque falte demanda de crédito: está quieto porque aceptarlo exige precio continuo y controles de riesgo de emisor que casi nadie construyó. nosotros los construimos a propósito — tope por activo y por usuario exigidos al desplegar, ruta de salida con destino inmutable, y el contrato revierte antes que operar con un precio que no pudo validar.",
+      body: "en octubre, redstone contó 3.560 millones de dólares en activos del mundo real tokenizados en stellar, y solo cerca del 0,1 % funcionando como colateral; un mercado de CETES que midió tenía 100 mil dólares en USDC para prestar y 34 prestados. tu instrumento no está quieto por falta de prestamistas: está quieto porque los prestatarios no llegan a él, y porque aceptarlo con seguridad exige precio continuo y controles de riesgo de emisor que casi nadie construyó. nosotros los construimos a propósito — tope por activo y por usuario exigidos al desplegar, ruta de salida con destino inmutable, y el contrato revierte antes que operar con un precio que no pudo validar.",
     },
     {
       tag: "usuario final",
       title: "quien pide el préstamo dentro de esa plataforma",
-      body: "deposita colateral, recibe stablecoins y recupera todo al repagar. cada repago puntual sube su límite y baja su tasa. las secciones de abajo son una demo de esa experiencia — la que verían los usuarios de una plataforma integrada.",
+      body: "deposita colateral, recibe stablecoins y recupera todo al repagar. su límite depende de su reputación en cadena. las secciones de abajo son una demo de esa experiencia — la que verían los usuarios de una plataforma integrada.",
     },
   ],
 
@@ -160,14 +166,14 @@ const es = {
   ppTierLabel: "tier de reputación",
   ppLtvLabel: "LTV estimado al depositar",
   ppNote:
-    "este puntaje es una estimación local. se convierte en reputación verificada cuando conectas datos y repagas on-chain. ¿no tienes activos aún? guarda tu pasaporte: al depositar colateral más adelante, desbloqueas tu préstamo con estas condiciones pre-calificadas.",
+    "este puntaje es una estimación local y no queda en cadena. la reputación verificada es otra: un puntaje calculado con la historia de tu cuenta y firmado 3 de 5 en tu badge; ese es el que fija tu LTV. ¿no tienes activos aún? guarda tu pasaporte como referencia: no es una oferta ni reserva condiciones.",
   ppDownload: "descargar mi pasaporte",
   ppNext: "reservar cupo en la whitelist",
   ppBadgePreview: "vista previa",
   ppBadgeVerified: "wallet leída on-chain",
   ppCapacityTitle: "conoce tu capacidad de pago on-chain",
   ppGlidepath:
-    "hoy: lees tu reputación on-chain. pronto: esa reputación mejora las condiciones de tu crédito colateralizado.",
+    "hoy: lees tu reputación on-chain, y ella fija tu LTV. lo próximo: que los préstamos pagados completos cuenten para subirla.",
   ppLockBody:
     "conecta tu wallet o pega tu dirección de stellar y leemos tu estado en el contrato de reputación en vivo (get_score / is_defaulted — lectura permissionless, sin firma). si ya tienes badge, tu puntaje on-chain aparece junto a la estimación.",
   ppConnect: "conectar wallet",
@@ -182,7 +188,7 @@ const es = {
   ppVerifying: "leyendo el contrato…",
   ppVerifiedTag: "leída del contrato en vivo",
   ppOnchainScore: "puntaje on-chain (badge)",
-  ppOnchainNone: "sin badge aún — se emite en el piloto",
+  ppOnchainNone: "sin badge aún",
   ppTiers: ["inicial", "establecido", "probado"],
   ppFile: {
     title: "VIGENTE PROTOCOL — PASAPORTE FINANCIERO (estimación inicial)",
@@ -196,7 +202,7 @@ const es = {
     history: "Historial declarado",
     onchain: "Puntaje on-chain (badge)",
     onchainNone: "sin badge",
-    note: "Estimación generada localmente en el navegador. No constituye una oferta de crédito. Se convierte en reputación verificada al conectar datos y repagar on-chain. Parámetros sujetos a calibración del piloto.",
+    note: "Estimación generada localmente en el navegador. No constituye una oferta de crédito ni queda en cadena. Parámetros sujetos a calibración del piloto.",
   },
 
   trustTitle: "construido sobre infraestructura probada",
@@ -233,17 +239,17 @@ const es = {
   liveThreshold: "umbral",
   liveThresholdSub: "quórum ed25519",
   liveKeys: "claves del oráculo",
-  liveKeysSub: "firmantes independientes",
+  liveKeysSub: "en testnet, todas en nuestro servidor",
   liveAge: "edad mínima de cuenta",
   liveAgeSub: "control anti-sybil",
   liveContract: "contrato",
   liveContractSub: "testnet · soroban",
 
   wlTitle: "integra vigente o entra al piloto",
-  wlSub: "si construyes una plataforma y quieres ofrecer crédito a tus usuarios, escríbenos: el piloto en mainnet parte capado y con pocos integradores. si eres usuario final, deja tu correo y te avisamos cuando haya cupo en el primer pool.",
+  wlSub: "si construyes una plataforma y quieres ofrecer crédito a tus usuarios, escríbenos: el primer piloto será en testnet y con pocos integradores; mainnet, solo después de una auditoría externa. si eres usuario final, deja tu correo y te avisamos cuando haya cupo en el primer pool.",
   wlPlaceholder: "tu@correo.com",
   wlCheckbox:
-    "quiero pre-calificar mi reputación conectando datos de ingreso o remesas (opcional, con consentimiento, revocable).",
+    "avísenme cuando pueda pre-calificar mi reputación con datos de ingreso o remesas (en el roadmap; opcional, con consentimiento, revocable).",
   wlButton: "reservar mi lugar",
   wlSubmitting: "reservando…",
   wlError: "escribe un correo válido.",
@@ -251,19 +257,19 @@ const es = {
   wlSuccessTitle: "listo — estás en la lista.",
   wlSuccessBody: "registramos tu interés. si quieres reforzar el contacto, también puedes enviarnos tu correo con un clic:",
   wlSuccessMail: "enviar respaldo por correo",
-  wlSuccessData: "marcaste pre-calificación de reputación: te contactaremos primero para conectar tus datos.",
+  wlSuccessData: "marcaste el aviso de pre-calificación: te escribiremos cuando esté disponible.",
 
   visionTag: "la visión",
   visionTitle: "cada vez menos colateral",
   visionBody1:
-    "hoy, cada préstamo está respaldado por colateral. pero cada repago puntual es evidencia — y la evidencia acumulada debería valer algo.",
+    "hoy, cada préstamo está respaldado por colateral. pero cada préstamo pagado es evidencia — y la evidencia acumulada debería valer algo.",
   visionBody2:
     "el destino es un glide-path: a medida que tu reputación se consolida, el colateral exigido baja. crédito justo para quien construye historial, aunque ningún banco lo conozca. esa es la meta — no una promesa del día 1.",
   glidePath: [
     {
       phase: "hoy",
       title: "sobre-colateralizado",
-      body: "préstamos respaldados 100%+ por colateral. la reputación ajusta LTV y tasa.",
+      body: "préstamos respaldados 100%+ por colateral. la reputación ajusta el LTV.",
       color: "#8BE9B0",
       border: "#8BE9B0",
     },
@@ -288,16 +294,16 @@ const es = {
   flow: [
     { num: "01", title: "whitelist", body: "deja tu correo y reserva tu cupo del piloto.", optional: false },
     { num: "02", title: "wallet stellar", body: "crea o conecta tu wallet (p. ej. freighter).", optional: false },
-    { num: "03", title: "deposita colateral", body: "USDC, XLM o RWA quedan en el contrato.", optional: false },
-    { num: "04", title: "conecta datos", body: "ingreso o remesas para pre-calificar tu reputación.", optional: true },
+    { num: "03", title: "deposita colateral", body: "XLM o un bono tokenizado quedan en el contrato.", optional: false },
+    { num: "04", title: "conecta datos · roadmap", body: "ingreso o remesas, con tu consentimiento — en el roadmap, todavía no en testnet.", optional: true },
     { num: "05", title: "pide prestado", body: "recibe stablecoins hasta tu límite de LTV.", optional: false },
-    { num: "06", title: "repaga y sube", body: "cada repago puntual mejora tus condiciones.", optional: false },
+    { num: "06", title: "repaga", body: "paga el préstamo completo y recupera tu colateral.", optional: false },
   ],
   flowOptional: " · opcional",
 
   netTag: "LA RED DE REPUTACIÓN",
-  netTitle: "cada repago es un bloque. cada bloque es reputación.",
-  netSub: "vigente convierte el comportamiento financiero en un activo verificable sobre stellar. sin intermediarios que opinen — solo evidencia on-chain, criptográficamente comprobable.",
+  netTitle: "tu historia en cadena se vuelve límite de crédito.",
+  netSub: "vigente convierte la historia de una cuenta en un puntaje firmado sobre stellar: se calcula fuera de cadena, lo firman 3 de 5 llaves de oráculo (en testnet, las cinco corren en nuestro servidor), la cadena verifica las firmas y cualquier contrato puede leerlo.",
   netStats: [
     { value: "~5s", label: "liquidación en stellar" },
     { value: "<$0.01", label: "costo por transacción" },
@@ -320,32 +326,32 @@ const es = {
       status: "completado",
       here: false,
       title: "pool colateralizado activo",
-      body: "nuestro propio pool aislado sobre blend, con nuestro agregador sep-40 en el slot de oráculo — inmutable — ruteando a reflector. ciclo completo verificado en cadena: depósito, préstamo, repago y retiro, más la custodia probada bajo pausa adversarial. evidencia publicada en el repositorio, con hashes de transaccion.",
+      body: "nuestro propio pool aislado sobre blend, con nuestro agregador sep-40 en el slot de oráculo — inmutable — ruteando a reflector. ciclo completo verificado en cadena: depósito, préstamo, repago y retiro, más la custodia probada bajo pausa adversarial. evidencia publicada en el repositorio, con hashes de transacción.",
       accent: "#8BE9B0",
     },
     {
       phase: "fase 3",
-      status: "en curso",
-      here: true,
-      title: "endurecimiento + activos tokenizados + rampa",
-      body: "liquidación proporcional, cap de exposición por usuario y fees on-chain; primer activo de renta fija tokenizado como colateral; rampa fiat conectada extremo a extremo.",
-      accent: "#E9C98B",
+      status: "completado",
+      here: false,
+      title: "endurecimiento + bono tokenizado + rampa",
+      body: "liquidación proporcional y tope de exposición por usuario; primer bono tokenizado (CETES) listado como colateral; la rampa de entrada del emisor corrida en su sandbox, con órdenes de CETES y del token en pesos y un swap entre ambos.",
+      accent: "#8BE9B0",
     },
     {
       phase: "fase 4",
-      status: "después",
-      here: false,
-      title: "mainnet capado + sdk público",
-      body: "lanzamiento capado y whitelisted en mainnet bajo multifirma y timelock, con sdk e integración documentada para terceros.",
-      accent: "#9AA3A0",
+      status: "en curso",
+      here: true,
+      title: "testnet abierto + kit de integración",
+      body: "que una plataforma lo pruebe sola: precio del colateral en testnet, alta de prueba, sdk en typescript con ejemplo y guía, y un desarrollador externo que recorra el flujo completo. y que pagar un préstamo completo suba el puntaje — y el límite, cuando cruza un tramo.",
+      accent: "#E9C98B",
     },
     {
       phase: "fase 5",
-      status: "visión · sin fecha",
+      status: "después",
       here: false,
-      title: "la wallet, on chain",
-      body: "que el usuario opere su crédito desde su propia wallet, sin intermediario custodio, con glide-path: menos colateral exigido a medida que la reputación se consolida. es la dirección del producto, no un compromiso con fecha.",
-      accent: "#6B7370",
+      title: "piloto con una plataforma + mainnet capado",
+      body: "una plataforma con nombre integrando el motor en testnet; una auditoría externa; y recién entonces un lanzamiento capado y whitelisted en mainnet, bajo multifirma y timelock.",
+      accent: "#9AA3A0",
     },
   ],
 
@@ -357,15 +363,15 @@ const es = {
     },
     {
       q: "¿qué colateral aceptan?",
-      a: "al inicio del piloto: USDC, XLM y activos del mundo real tokenizados, como tesoros de EE. UU. la lista exacta se confirma antes del lanzamiento en mainnet.",
+      a: "hoy, en testnet, el contrato lista XLM y CETES tokenizados (deuda del gobierno de méxico, del sandbox del emisor), más una cuota de bóveda de prueba; la deuda es en USDC de testnet. sus precios en testnet se están restableciendo: hasta entonces no se pueden abrir préstamos nuevos. la lista para un piloto se define con la plataforma que lo integre.",
     },
     {
       q: "¿qué pasa si baja el precio de mi colateral?",
-      a: "tu posición tiene un factor de salud visible en todo momento. si el precio cae y te acercas al límite, puedes añadir colateral o repagar parte del préstamo. si el factor de salud cae por debajo del umbral, la mecánica de liquidación del pool cubre la deuda vendiendo parte del colateral — nunca debes más de lo que depositaste.",
+      a: "tu posición tiene un factor de salud visible en todo momento. si el precio cae y te acercas al límite, puedes añadir colateral o repagar parte del préstamo. si el factor de salud cae por debajo del umbral, un liquidador puede pagar hasta la mitad de tu deuda por vez, y repetir mientras la posición siga en riesgo, llevándose colateral por lo que pagó más un 6,4 %; otro 1,6 % va al protocolo y el resto de tu colateral sigue siendo tuyo. si tu colateral vale menos que tu deuda, se lo llevan todo, la deuda queda saldada y el impago puede quedar registrado en tu badge: nunca pierdes más de lo que depositaste.",
     },
     {
       q: "¿cómo mejora mi reputación?",
-      a: "automáticamente, con cada repago puntual registrado on-chain. opcionalmente, puedes conectar datos verificados de ingreso o remesas — siempre con tu consentimiento explícito, revocable, y nunca publicados on-chain. mejor reputación = más LTV y mejor tasa; con el tiempo, menos colateral exigido.",
+      a: "hoy, tu reputación sale de la historia de tu cuenta en stellar: se calcula fuera de cadena, la firman 3 de 5 llaves de oráculo (en testnet, las cinco corren en nuestro servidor) y queda en un badge que cualquier contrato puede leer. que los préstamos pagados completos cuenten para subirla es lo próximo que construimos; conectar datos de ingreso o remesas, con tu consentimiento, está en el roadmap. mejor reputación = más LTV.",
     },
     {
       q: "¿en qué países está disponible?",
@@ -395,7 +401,7 @@ const es = {
   footOnePager: "one-pager",
   footOnchain: "on-chain",
   footDisclaimer:
-    "vigente protocol está en testnet. nada en esta página constituye asesoría financiera. los parámetros de LTV y tasa mostrados son ilustrativos y serán calibrados durante el piloto.",
+    "vigente protocol está en testnet. nada en esta página constituye asesoría financiera. los LTV mostrados son los del contrato en testnet y pueden cambiar en un piloto; la tasa la fija la utilización del pool.",
 };
 
 export type LandingCopy = typeof es;
@@ -420,24 +426,24 @@ const en: LandingCopy = {
     },
     {
       title: "the same collateral isn't worth the same for everyone.",
-      sub: "flat 150% over-collateralization treats a borrower who never defaulted like one who showed up today. vigente reads on-chain reputation and sets the LTV — 85%, 75% or 60% — without the lending market ever seeing the score.",
+      sub: "one collateral ratio per asset treats a borrower who never defaulted like one who showed up today. vigente reads on-chain reputation and sets the LTV — 85%, 75% or 60% — without the lending market ever seeing the score.",
     },
     {
       title: "credit reputation any contract can read.",
-      sub: "a soulbound badge issued under a 3-of-5 threshold verified on-chain. your platform reads it without permission, without registration and without a token. defaults are recorded immutably.",
+      sub: "a soulbound badge issued under a 3-of-5 threshold verified on-chain. your platform reads it without permission, without registration and without a token. a default reported by an authorized lending contract is recorded for good.",
     },
   ],
 
   demoTitle: "position simulator",
   demoCollateral: "collateral deposited",
   demoBorrow: "available to borrow",
-  demoRate: "rate adjustment",
+  demoRate: "rate",
   demoNote:
-    "the LTVs and score cutoffs are what get_tier_ltv returns today on the margin controller deployed to testnet. the rate adjustment is illustrative: the rate comes from pool utilization, and calibrating it is part of the pilot.",
+    "the LTVs and score cutoffs are what get_tier_ltv returns today on the margin controller deployed to testnet. the rate comes from pool utilization; a reputation-based rate is not built.",
   tiers: [
-    { label: "new · score ≥300", ltv: 0.6, rate: "base rate" },
-    { label: "established · ≥550", ltv: 0.75, rate: "−1.5 pt" },
-    { label: "proven · ≥800", ltv: 0.85, rate: "−3.0 pt" },
+    { label: "new · score ≥300", ltv: 0.6, rate: "pool rate" },
+    { label: "established · ≥550", ltv: 0.75, rate: "pool rate" },
+    { label: "proven · ≥800", ltv: 0.85, rate: "pool rate" },
   ],
 
   strip1: "verifiable contracts · live testnet",
@@ -451,7 +457,7 @@ const en: LandingCopy = {
     {
       num: "01",
       title: "deposit collateral",
-      body: "USDC, XLM or tokenized real-world assets (e.g. treasuries). it's locked in a public stellar contract anyone can audit.",
+      body: "XLM or a tokenized government bond (CETES on testnet). it's locked in a public stellar contract anyone can audit.",
     },
     {
       num: "02",
@@ -460,22 +466,22 @@ const en: LandingCopy = {
     },
     {
       num: "03",
-      title: "your reputation improves your terms",
-      body: "on-time repayments — and, if you authorize it, verified income or remittance data — raise your LTV and lower your rate over time.",
+      title: "your reputation sets your limit",
+      body: "your LTV — 60, 75 or 85%, or none below the lowest tier — depends on your on-chain reputation. today it is computed from your stellar account's history; the next step is making loans repaid in full count toward it.",
     },
   ],
 
   diffTitle: "not a generic CDP",
   diffColCdp: "typical CDP",
   diffBody1:
-    "in a standard lending protocol everyone gets the same deal: same LTV, same rate, no matter how many times you've repaid well. your track record is worth nothing.",
+    "in a standard lending protocol everyone gets the same deal: the same LTV for the same collateral, whoever you are. your track record is worth nothing.",
   diffBody2:
-    "vigente adds a reputation layer on top of the pool: your behavior — verifiable on-chain, enrichable with off-chain data you consent to — translates directly into more borrowing power per unit of collateral and a better rate.",
+    "vigente adds a reputation layer on top of the pool: your on-chain reputation decides how much you can borrow against your collateral. the rate, for now, comes from pool utilization.",
   diffRows: [
     { label: "LTV", cdp: "fixed, same for all", vig: "dynamic, reputation-based" },
-    { label: "rate", cdp: "utilization only", vig: "improves with history" },
+    { label: "rate", cdp: "utilization only", vig: "the pool's, for now" },
     { label: "your history", cdp: "doesn't count", vig: "is the core asset" },
-    { label: "off-chain data", cdp: "not a thing", vig: "optional, consented" },
+    { label: "off-chain data", cdp: "not a thing", vig: "on the roadmap, consented" },
   ],
 
   whoTitle: "who it's for",
@@ -493,12 +499,12 @@ const en: LandingCopy = {
     {
       tag: "tokenized-asset issuer",
       title: "whoever issues the bond and wants it to work as collateral",
-      body: "there is over $3B of tokenized real-world assets on stellar, and just above $2M accepted as collateral in lending markets (redstone, aug-2026). your instrument is not idle for lack of credit demand: it is idle because accepting it requires continuous pricing and issuer-risk controls almost nobody built. we built them deliberately — per-asset and per-user caps enforced at deployment, an exit route whose destination is fixed at init with no setter, and a contract that reverts rather than operate on a price it could not validate.",
+      body: "in october, redstone counted $3.56B of tokenized real-world assets on stellar, and only about 0.1% of it working as collateral; a CETES market it tracked had $100K of USDC to lend and $34 borrowed. your instrument is not idle for lack of lenders: it is idle because borrowers don't reach it, and because accepting it safely requires continuous pricing and issuer-risk controls almost nobody built. we built them deliberately — per-asset and per-user caps enforced at deployment, an exit route whose destination is fixed at init with no setter, and a contract that reverts rather than operate on a price it could not validate.",
     },
     {
       tag: "end user",
       title: "whoever borrows inside that platform",
-      body: "deposit collateral, receive stablecoins, reclaim everything on repayment. every on-time repayment raises the limit and lowers the rate. the sections below are a demo of that experience — what users of an integrated platform would see.",
+      body: "deposits collateral, receives stablecoins, reclaims everything on repayment. their limit depends on their on-chain reputation. the sections below are a demo of that experience — what users of an integrated platform would see.",
     },
   ],
 
@@ -523,14 +529,14 @@ const en: LandingCopy = {
   ppTierLabel: "reputation tier",
   ppLtvLabel: "estimated LTV on deposit",
   ppNote:
-    "this score is a local estimate. it becomes verified reputation when you connect data and repay on-chain. no assets yet? save your passport: when you deposit collateral later, you unlock your loan with these pre-qualified terms.",
+    "this score is a local estimate and is not stored on-chain. verified reputation is separate: a score computed from your account's history and signed 3 of 5 into your badge; that is what sets your LTV. no assets yet? save your passport as a reference: it is not an offer and does not reserve terms.",
   ppDownload: "download my passport",
   ppNext: "reserve a whitelist spot",
   ppBadgePreview: "preview",
   ppBadgeVerified: "wallet read on-chain",
   ppCapacityTitle: "know your on-chain payment capacity",
   ppGlidepath:
-    "today: read your on-chain reputation. soon: it improves your collateralized credit terms.",
+    "today: read your on-chain reputation; it sets your LTV. next: making loans repaid in full count toward it.",
   ppLockBody:
     "connect your wallet or paste your stellar address and we read your state from the live reputation contract (get_score / is_defaulted — permissionless read, no signature). if you already hold a badge, your on-chain score appears next to the estimate.",
   ppConnect: "connect wallet",
@@ -545,7 +551,7 @@ const en: LandingCopy = {
   ppVerifying: "reading the contract…",
   ppVerifiedTag: "read from the live contract",
   ppOnchainScore: "on-chain score (badge)",
-  ppOnchainNone: "no badge yet — issued during the pilot",
+  ppOnchainNone: "no badge yet",
   ppTiers: ["new", "established", "proven"],
   ppFile: {
     title: "VIGENTE PROTOCOL — FINANCIAL PASSPORT (initial estimate)",
@@ -559,7 +565,7 @@ const en: LandingCopy = {
     history: "Declared history",
     onchain: "On-chain score (badge)",
     onchainNone: "no badge",
-    note: "Estimate generated locally in the browser. Not a credit offer. Becomes verified reputation once data is connected and repayments happen on-chain. Parameters subject to pilot calibration.",
+    note: "Estimate generated locally in the browser. Not a credit offer, and not stored on-chain. Parameters subject to pilot calibration.",
   },
 
   trustTitle: "built on proven infrastructure",
@@ -596,17 +602,17 @@ const en: LandingCopy = {
   liveThreshold: "threshold",
   liveThresholdSub: "ed25519 quorum",
   liveKeys: "oracle keys",
-  liveKeysSub: "independent signers",
+  liveKeysSub: "on testnet, all on our server",
   liveAge: "wallet age floor",
   liveAgeSub: "anti-sybil gate",
   liveContract: "contract",
   liveContractSub: "testnet · soroban",
 
   wlTitle: "integrate vigente or join the pilot",
-  wlSub: "if you're building a platform and want to offer credit to your users, get in touch: the mainnet pilot starts capped and with few integrators. if you're an end user, leave your email and we'll tell you when there's room in the first pool.",
+  wlSub: "if you're building a platform and want to offer credit to your users, get in touch: the first pilot will run on testnet, with a few integrators; mainnet comes only after an external audit. if you're an end user, leave your email and we'll tell you when there's room in the first pool.",
   wlPlaceholder: "you@email.com",
   wlCheckbox:
-    "i want to pre-qualify my reputation by connecting income or remittance data (optional, consented, revocable).",
+    "tell me when i can pre-qualify my reputation with income or remittance data (on the roadmap; optional, consented, revocable).",
   wlButton: "reserve my spot",
   wlSubmitting: "reserving…",
   wlError: "please enter a valid email.",
@@ -614,19 +620,19 @@ const en: LandingCopy = {
   wlSuccessTitle: "done — you're on the list.",
   wlSuccessBody: "we registered your interest. if you want a manual backup, you can also send us your email with one click:",
   wlSuccessMail: "send email backup",
-  wlSuccessData: "you checked reputation pre-qualification: we'll contact you first to connect your data.",
+  wlSuccessData: "you asked to hear about reputation pre-qualification: we'll write when it's available.",
 
   visionTag: "the vision",
   visionTitle: "less collateral over time",
   visionBody1:
-    "today, every loan is backed by collateral. but every on-time repayment is evidence — and accumulated evidence should be worth something.",
+    "today, every loan is backed by collateral. but every repaid loan is evidence — and accumulated evidence should be worth something.",
   visionBody2:
     "the destination is a glide-path: as your reputation consolidates, the required collateral goes down. fair credit for anyone who builds a track record, even if no bank knows them. that's the goal — not a day-1 promise.",
   glidePath: [
     {
       phase: "today",
       title: "over-collateralized",
-      body: "loans backed 100%+ by collateral. reputation adjusts LTV and rate.",
+      body: "loans backed 100%+ by collateral. reputation adjusts the LTV.",
       color: "#8BE9B0",
       border: "#8BE9B0",
     },
@@ -651,16 +657,16 @@ const en: LandingCopy = {
   flow: [
     { num: "01", title: "whitelist", body: "leave your email and reserve your pilot spot.", optional: false },
     { num: "02", title: "stellar wallet", body: "create or connect your wallet (e.g. freighter).", optional: false },
-    { num: "03", title: "deposit collateral", body: "USDC, XLM or RWA are locked in the contract.", optional: false },
-    { num: "04", title: "connect data", body: "income or remittances to pre-qualify your reputation.", optional: true },
+    { num: "03", title: "deposit collateral", body: "XLM or a tokenized bond is locked in the contract.", optional: false },
+    { num: "04", title: "connect data · roadmap", body: "income or remittance data, with your consent — on the roadmap, not on testnet yet.", optional: true },
     { num: "05", title: "borrow", body: "receive stablecoins up to your LTV limit.", optional: false },
-    { num: "06", title: "repay and climb", body: "every on-time repayment improves your terms.", optional: false },
+    { num: "06", title: "repay", body: "pay the loan in full and reclaim your collateral.", optional: false },
   ],
   flowOptional: " · optional",
 
   netTag: "THE REPUTATION NETWORK",
-  netTitle: "every repayment is a block. every block is reputation.",
-  netSub: "vigente turns financial behavior into a verifiable asset on stellar. no intermediaries with opinions — only on-chain evidence, cryptographically provable.",
+  netTitle: "your on-chain history becomes a credit limit.",
+  netSub: "vigente turns an account's history into a signed score on stellar: it is computed off-chain, 3 of 5 oracle keys sign it (on testnet, all five run on our server), the chain checks the signatures, and any contract can read it.",
   netStats: [
     { value: "~5s", label: "settlement on stellar" },
     { value: "<$0.01", label: "cost per transaction" },
@@ -688,27 +694,27 @@ const en: LandingCopy = {
     },
     {
       phase: "phase 3",
-      status: "in progress",
-      here: true,
-      title: "hardening + tokenized assets + ramp",
-      body: "proportional liquidation, per-user exposure cap and on-chain fees; first tokenized fixed-income asset as collateral; fiat ramp connected end to end.",
-      accent: "#E9C98B",
+      status: "done",
+      here: false,
+      title: "hardening + tokenized bond + ramp",
+      body: "proportional liquidation and a per-user exposure cap; the first tokenized bond (CETES) listed as collateral; the issuer's on-ramp run in its sandbox, with CETES and peso-token orders and a swap between them.",
+      accent: "#8BE9B0",
     },
     {
       phase: "phase 4",
-      status: "after that",
-      here: false,
-      title: "capped mainnet + public sdk",
-      body: "capped, whitelisted mainnet launch under multisig and timelock, with an sdk and integration docs for third parties.",
-      accent: "#9AA3A0",
+      status: "in progress",
+      here: true,
+      title: "open testnet + integration kit",
+      body: "so that a platform can try it on its own: collateral pricing on testnet, test onboarding, a typescript sdk with an example and a guide, and an outside developer who goes through the full flow. and so that a loan repaid in full raises the score — and the limit, when it crosses a tier.",
+      accent: "#E9C98B",
     },
     {
       phase: "phase 5",
-      status: "vision · no date",
+      status: "after that",
       here: false,
-      title: "the wallet, on chain",
-      body: "users operating their own credit from their own wallet, with no custodial intermediary, on a glide-path: less collateral required as reputation consolidates. this is the product direction, not a dated commitment.",
-      accent: "#6B7370",
+      title: "a pilot platform + capped mainnet",
+      body: "a named platform integrating the engine on testnet; an external audit; and only then a capped, whitelisted mainnet launch under multisig and timelock.",
+      accent: "#9AA3A0",
     },
   ],
 
@@ -720,15 +726,15 @@ const en: LandingCopy = {
     },
     {
       q: "what collateral do you accept?",
-      a: "at pilot launch: USDC, XLM and tokenized real-world assets such as US treasuries. the exact list is confirmed before mainnet launch.",
+      a: "today, on testnet, the contract lists XLM and tokenized CETES (Mexican government debt, from the issuer's sandbox), plus a test vault share; the debt is in testnet USDC. their testnet prices are being restored: until then, no new loans can be opened. the list for a pilot is set with the platform that integrates it.",
     },
     {
       q: "what if my collateral's price drops?",
-      a: "your position has a health factor visible at all times. if the price falls and you approach the limit, you can add collateral or repay part of the loan. if the health factor drops below the threshold, the pool's liquidation mechanics cover the debt by selling part of the collateral — you never owe more than you deposited.",
+      a: "your position has a health factor visible at all times. if the price falls and you approach the limit, you can add collateral or repay part of the loan. if the health factor drops below the threshold, a liquidator can repay up to half of your debt at a time, and again while the position is still unhealthy, taking collateral worth what they repaid plus 6.4%; another 1.6% goes to the protocol, and the rest of your collateral stays yours. if your collateral is worth less than your debt, all of it is taken, the debt is cleared and the default may be recorded on your badge: you never lose more than you deposited.",
     },
     {
       q: "how does my reputation improve?",
-      a: "automatically, with every on-time repayment recorded on-chain. optionally, you can connect verified income or remittance data — always with your explicit, revocable consent, and never published on-chain. better reputation = higher LTV and better rate; over time, less collateral required.",
+      a: "today, your reputation comes from your stellar account's history: it is computed off-chain, 3 of 5 oracle keys sign it (on testnet, all five run on our server), and it lives in a badge any contract can read. making loans repaid in full count toward it is what we build next; connecting income or remittance data, with your consent, is on the roadmap. better reputation = higher LTV.",
     },
     {
       q: "which countries is it available in?",
@@ -758,7 +764,7 @@ const en: LandingCopy = {
   footOnePager: "one-pager",
   footOnchain: "on-chain",
   footDisclaimer:
-    "vigente protocol is on testnet. nothing on this page is financial advice. LTV and rate parameters shown are illustrative and will be calibrated during the pilot.",
+    "vigente protocol is on testnet. nothing on this page is financial advice. the LTVs shown are the testnet contract's and may change in a pilot; the rate comes from pool utilization.",
 };
 
 export const COPY: Record<Lang, LandingCopy> = { es, en };
