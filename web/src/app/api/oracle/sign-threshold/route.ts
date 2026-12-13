@@ -2,7 +2,12 @@
  * Vigente Protocol — Threshold Sign API (B.6)
  *
  * POST /api/oracle/sign-threshold
- * Body: { borrower: string, score: number, expiration: string|number, nonce?: string }
+ * Body: { borrower: string, expiration: string|number }
+ *
+ * The score and the account age are computed on this server from Horizon
+ * (services/mint-inputs.ts), and the nonce is always fresh; a score, age or
+ * nonce in the body is ignored. The expiration must be in the future and at
+ * most MAX_BADGE_DAYS ahead.
  *
  * Returns a SignedMintRequest with k-of-n ed25519 signatures over the canonical
  * mint message. The frontend hands this payload to a relayer (or Freighter)
@@ -23,6 +28,13 @@ import {
   ORACLE_THRESHOLD,
 } from "@/services/threshold-oracle";
 import { guardApiRequest, genericErrorResponse } from "@/lib/api-guard";
+import {
+  computeMintInputs,
+  expirationLimitError,
+  isAccountNotFoundError,
+  NETWORK_PASSPHRASE,
+  type MintInputs,
+} from "@/services/mint-inputs";
 
 const PUBKEY_RE = /^G[A-Z2-7]{55}$/;
 
@@ -43,14 +55,6 @@ function parseExpiration(raw: unknown): bigint | null {
     }
   }
   return null;
-}
-
-function parseNonce(raw: unknown): Buffer | null {
-  if (raw == null) return freshNonce();
-  if (typeof raw !== "string") return null;
-  const trimmed = raw.startsWith("0x") ? raw.slice(2) : raw;
-  if (!/^[0-9a-fA-F]{64}$/.test(trimmed)) return null;
-  return Buffer.from(trimmed, "hex");
 }
 
 export async function POST(request: Request) {
@@ -74,25 +78,31 @@ export async function POST(request: Request) {
   if (!borrower) return badRequest("missing required field: borrower");
   if (!PUBKEY_RE.test(borrower)) return badRequest("invalid Stellar pubkey format for borrower");
 
-  const score = typeof body.score === "number" ? body.score : NaN;
-  if (!Number.isInteger(score) || score < 0 || score > 1000) {
-    return badRequest("score must be an integer in [0, 1000]");
-  }
-
   const expiration = parseExpiration(body.expiration);
   if (expiration === null) return badRequest("expiration must be a positive integer (seconds since epoch)");
+  const expirationError = expirationLimitError(expiration, Date.now() / 1000);
+  if (expirationError) return badRequest(expirationError);
 
-  const ageRaw = body.accountAgeDays ?? body.account_age_days;
-  if (typeof ageRaw !== "number" || !Number.isInteger(ageRaw) || ageRaw < 0 || ageRaw > 0xffff_ffff) {
-    return badRequest("accountAgeDays must be a non-negative integer fitting in u32");
+  // Score and account age come from Horizon, computed here. Any score or age
+  // in the body is ignored on purpose. An upstream failure is a 502.
+  let inputs: MintInputs;
+  try {
+    inputs = await computeMintInputs(borrower, NETWORK_PASSPHRASE);
+  } catch (err) {
+    if (isAccountNotFoundError(err)) {
+      return NextResponse.json({ error: "account not found on Stellar", borrower }, { status: 404 });
+    }
+    return genericErrorResponse("sign-threshold", err, 502);
   }
-  const accountAgeDays = ageRaw;
-
-  const nonce = parseNonce(body.nonce);
-  if (nonce === null) return badRequest("nonce must be a 32-byte hex string (with or without 0x prefix)");
 
   try {
-    const signed = buildSignedMintRequest(borrower, score, expiration, accountAgeDays, nonce);
+    const signed = buildSignedMintRequest(
+      borrower,
+      inputs.score,
+      expiration,
+      inputs.accountAgeDays,
+      freshNonce(),
+    );
     return NextResponse.json(signed);
   } catch (err) {
     return genericErrorResponse("sign-threshold", err, 500);

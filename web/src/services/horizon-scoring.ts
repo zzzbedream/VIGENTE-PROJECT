@@ -32,7 +32,7 @@ import {
   isEcosystemCounterparty,
 } from "./ecosystem-whitelist";
 
-const HORIZON_URL =
+export const HORIZON_URL =
   process.env.HORIZON_URL || "https://horizon-testnet.stellar.org";
 const XLM_USD_PRICE = parseFloat(process.env.XLM_USD_PRICE || "0.10");
 
@@ -41,9 +41,18 @@ const WINDOW_DAYS = 180;
 const WINDOW_MS = WINDOW_DAYS * 24 * 60 * 60 * 1000;
 const MONTH_MS = 30 * 24 * 60 * 60 * 1000;
 
-// Asset codes we treat as USD-stable (face value). Anything else is XLM-priced
-// only if asset_type === "native"; other tokens are excluded from volume.
-const STABLE_USD_ASSETS = new Set(["USDC", "USD"]);
+// USD-stable assets we count at face value, as CODE:ISSUER. Anyone can issue
+// an asset coded "USDC", so the code alone proves nothing: a self-issued token
+// paid between two of the attacker's accounts would inflate the score for
+// free. Native XLM is priced separately; everything else adds no USD volume.
+const STABLE_USD_ASSETS = new Set([
+  // Circle USDC, testnet
+  "USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+  // USDC lent by our testnet pool (SAC CAQCFVLO…)
+  "USDC:GATALTGTWIOT6BUDBCZM3Q4OQ4BO2COLOAZ7IYSKPLC2PMSOPPGF5V56",
+  // Circle USDC, mainnet
+  "USDC:GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN",
+]);
 
 export interface OnchainFeatures {
   pubkey: string;
@@ -127,7 +136,7 @@ function classifyAsset(op: Record<string, unknown>): { key: string; usd: number;
   }
   const code = String(op.asset_code ?? "");
   const issuer = String(op.asset_issuer ?? "");
-  if (STABLE_USD_ASSETS.has(code)) {
+  if (STABLE_USD_ASSETS.has(`${code}:${issuer}`)) {
     return {
       key: `${code}:${issuer}`,
       usd: amount, // 1:1 face value

@@ -79,6 +79,7 @@ interface MintResponse {
   explorer_url?: string;
   borrower?: string;
   score?: number;
+  engine_score?: number;
   account_age_days?: number;
   signed_by_oracles?: number[];
   score_on_chain?: number | null;
@@ -345,11 +346,9 @@ export default function V3Page() {
       const r = await fetch("/api/mint-v3", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          borrower: pubkey.trim(),
-          score: scoreResponse.score.totalScore,
-          accountAgeDays: scoreResponse.features.account_age_days,
-        }),
+        // Only the borrower: the server computes the score and the account
+        // age itself and ignores any value sent from here.
+        body: JSON.stringify({ borrower: pubkey.trim() }),
       });
       const data = (await r.json()) as MintResponse;
       if (!r.ok || data.error) {
@@ -612,6 +611,7 @@ export default function V3Page() {
             <p className="text-sm">
               <span className="text-zinc-400">Score on-chain confirmado:</span>{" "}
               <strong>{String(mintResponse.score_on_chain)}</strong>
+              <span className="text-zinc-500"> (escala del contrato, 0–1000)</span>
             </p>
             <div className="pt-3">
               <button

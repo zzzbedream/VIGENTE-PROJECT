@@ -2,7 +2,10 @@
  * Vigente Protocol — Threshold Mint Relay (Phase C)
  *
  * POST /api/mint-v3
- *   { borrower: "G...", score: 0..1000, accountAgeDays: number, expirationDays?: number }
+ *   { borrower: "G...", expirationDays?: number }
+ *
+ * The score and the account age are computed on this server from Horizon
+ * (services/mint-inputs.ts); a score or age in the body is ignored.
  *
  * Server-side path: the off-chain threshold simulator signs the canonical
  * mint message with k-of-n oracles, the route assembles the Soroban
@@ -25,7 +28,6 @@ import {
   BASE_FEE,
   Contract,
   Keypair,
-  Networks,
   TransactionBuilder,
   nativeToScVal,
   rpc,
@@ -38,11 +40,17 @@ import {
   ORACLE_THRESHOLD,
 } from "@/services/threshold-oracle";
 import { guardApiRequest, genericErrorResponse } from "@/lib/api-guard";
+import {
+  clampExpirationDays,
+  computeMintInputs,
+  isAccountNotFoundError,
+  NETWORK_PASSPHRASE,
+  type MintInputs,
+} from "@/services/mint-inputs";
 
 dotenvConfig({ path: path.resolve(process.cwd(), ".env.local") });
 
 const RPC_URL = process.env.RPC_URL || "https://soroban-testnet.stellar.org";
-const NETWORK_PASSPHRASE = process.env.NETWORK_PASSPHRASE || Networks.TESTNET;
 const CONTRACT_V3 =
   process.env.NEXT_PUBLIC_CONTRACT_ID_V3 ||
   "CDLLO7QEPX2FGOF4VVEV7ISD7PL6FGEBO4N7XMGSIPVULOW43DZRHWVD";
@@ -100,34 +108,22 @@ export async function POST(request: Request) {
     );
   }
 
-  const score = typeof body.score === "number" ? body.score : NaN;
-  if (!Number.isInteger(score) || score < 0 || score > 1000) {
-    return NextResponse.json(
-      { error: "score must be an integer in [0, 1000]" },
-      { status: 400 },
-    );
+  // Score and account age come from Horizon, computed here. Any score or
+  // age in the body is ignored on purpose.
+  let inputs: MintInputs;
+  try {
+    inputs = await computeMintInputs(borrower, NETWORK_PASSPHRASE);
+  } catch (err) {
+    if (isAccountNotFoundError(err)) {
+      return NextResponse.json(
+        { error: "account not found on Stellar", borrower },
+        { status: 404 },
+      );
+    }
+    return genericErrorResponse("mint-v3", err, 502);
   }
-
-  const ageRaw = body.accountAgeDays ?? body.account_age_days;
-  if (
-    typeof ageRaw !== "number" ||
-    !Number.isInteger(ageRaw) ||
-    ageRaw < 0 ||
-    ageRaw > 0xffff_ffff
-  ) {
-    return NextResponse.json(
-      { error: "accountAgeDays must be a non-negative u32 integer" },
-      { status: 400 },
-    );
-  }
-
-  const expirationDaysRaw = body.expirationDays;
-  const expirationDays =
-    typeof expirationDaysRaw === "number" &&
-    Number.isInteger(expirationDaysRaw) &&
-    expirationDaysRaw > 0
-      ? expirationDaysRaw
-      : 90;
+  const { score, accountAgeDays } = inputs;
+  const expirationDays = clampExpirationDays(body.expirationDays);
 
   try {
     const motherKeypair = Keypair.fromSecret(MOTHER_SECRET);
@@ -161,12 +157,12 @@ export async function POST(request: Request) {
       // let the actual mint surface the error. Worst case is the same 500
       // we had before this guard.
     }
-    if (ageRaw < minAge) {
+    if (accountAgeDays < minAge) {
       return NextResponse.json(
         {
           error: "wallet age below minimum",
-          detail: `This wallet is ${ageRaw} days old. The contract requires at least ${minAge} days as an anti-Sybil floor. Either use an older wallet, or ask the admin to lower the floor for the demo (set_min_wallet_age).`,
-          account_age_days: ageRaw,
+          detail: `This wallet is ${accountAgeDays} days old. The contract requires at least ${minAge} days as an anti-Sybil floor. Either use an older wallet, or ask the admin to lower the floor for the demo (set_min_wallet_age).`,
+          account_age_days: accountAgeDays,
           min_wallet_age_days: minAge,
         },
         { status: 400 },
@@ -180,7 +176,7 @@ export async function POST(request: Request) {
       borrower,
       score,
       expiration,
-      ageRaw,
+      accountAgeDays,
       nonce,
     );
     if (signed.signatures.length < ORACLE_THRESHOLD) {
@@ -194,7 +190,7 @@ export async function POST(request: Request) {
       Address.fromString(borrower).toScVal(),
       nativeToScVal(score, { type: "u32" }),
       nativeToScVal(expiration, { type: "u64" }),
-      nativeToScVal(ageRaw, { type: "u32" }),
+      nativeToScVal(accountAgeDays, { type: "u32" }),
       xdr.ScVal.scvBytes(nonce),
       buildSignaturesScVal(signed.signatures),
     );
@@ -263,7 +259,8 @@ export async function POST(request: Request) {
       explorer_url: `https://stellar.expert/explorer/testnet/tx/${sent.hash}`,
       borrower,
       score,
-      account_age_days: ageRaw,
+      engine_score: inputs.engineScore,
+      account_age_days: accountAgeDays,
       expiration_seconds: expiration.toString(),
       signed_by_oracles: signed.signatures.map((s) => s.index),
       score_on_chain: scoreOnChain,

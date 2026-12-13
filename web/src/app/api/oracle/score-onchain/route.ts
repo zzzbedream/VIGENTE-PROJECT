@@ -15,6 +15,7 @@
 import { NextResponse } from "next/server";
 import { scoreFromStellar, type OnchainScoreResult } from "@/services/horizon-scoring";
 import { guardApiRequest, genericErrorResponse } from "@/lib/api-guard";
+import { isAccountNotFoundError } from "@/services/mint-inputs";
 
 const CACHE_TTL_MS = 5 * 60 * 1000;
 const PUBKEY_RE = /^G[A-Z2-7]{55}$/;
@@ -88,11 +89,10 @@ export async function GET(request: Request) {
       cache_hit: false,
     });
   } catch (err) {
-    const msg = err instanceof Error ? err.message : String(err);
     // "Account not found" is the documented benign branch — keep the 404
     // explicit so the UI can offer Friendbot. Everything else collapses to
     // a generic 502 (gateway error against Horizon).
-    if (msg.includes("404") || msg.includes("Resource Missing") || msg.includes("Not Found")) {
+    if (isAccountNotFoundError(err)) {
       return NextResponse.json(
         { error: "account not found on Stellar testnet", pubkey, cache_hit: false },
         { status: 404 },

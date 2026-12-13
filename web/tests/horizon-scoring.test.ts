@@ -24,6 +24,10 @@ const OTHER = "GOTHERPUBKEYOTHERPUBKEYOTHERPUBKEYOTHERPUBKEYOTHERPUBKEY";
 const ECOSYSTEM_HUB = "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
+/** Circle's USDC issuer on testnet. */
+const CIRCLE_TESTNET_USDC_ISSUER = "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5";
+/** Issuer of the testnet USDC our pool lends (SAC CAQCFVLO…). */
+const BLEND_TESTNET_USDC_ISSUER = "GATALTGTWIOT6BUDBCZM3Q4OQ4BO2COLOAZ7IYSKPLC2PMSOPPGF5V56";
 
 interface SyntheticTx {
   ts_ms: number;
@@ -126,12 +130,48 @@ test("normalizePaymentRecord accepts payment ops involving the pubkey", () => {
     amount: "100.0000000",
     asset_type: "credit_alphanum4",
     asset_code: "USDC",
-    asset_issuer: "GISSUERPUBKEY",
+    asset_issuer: CIRCLE_TESTNET_USDC_ISSUER,
   };
   const norm = __internal.normalizePaymentRecord(ME, op);
   assert.ok(norm);
   assert.equal(norm.to, ME);
   assert.equal(norm.amount_usd_equiv, 100);
+});
+
+test("a USDC from an unknown issuer adds no USD volume", () => {
+  // Anyone can issue an asset coded USDC. Counting it at face value let a
+  // self-issued token inflate the score for free.
+  for (const code of ["USDC", "USD"]) {
+    const op = {
+      type: "payment",
+      created_at: new Date().toISOString(),
+      from: OTHER,
+      to: ME,
+      amount: "100000",
+      asset_type: "credit_alphanum4",
+      asset_code: code,
+      asset_issuer: "GSELFISSUEDSELFISSUEDSELFISSUEDSELFISSUEDSELFISSUEDSELF",
+    };
+    const norm = __internal.normalizePaymentRecord(ME, op);
+    assert.ok(norm);
+    assert.equal(norm.amount_usd_equiv, 0);
+  }
+});
+
+test("USDC from the pool's testnet issuer counts at face value", () => {
+  const op = {
+    type: "payment",
+    created_at: new Date().toISOString(),
+    from: OTHER,
+    to: ME,
+    amount: "25",
+    asset_type: "credit_alphanum4",
+    asset_code: "USDC",
+    asset_issuer: BLEND_TESTNET_USDC_ISSUER,
+  };
+  const norm = __internal.normalizePaymentRecord(ME, op);
+  assert.ok(norm);
+  assert.equal(norm.amount_usd_equiv, 25);
 });
 
 test("normalizePaymentRecord rejects ops not involving the pubkey", () => {
