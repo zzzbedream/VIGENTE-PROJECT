@@ -1,7 +1,8 @@
 # Open testnet — sprint plan and acceptance criteria
 
-**Status:** proposed · 15 December 2026 → 13 January 2027 (30 days) · testnet only, no real funds.
-If the dates move, this file says so before they do.
+**Status, 14 December 2026:** the 15 December start depended on funding that was not approved.
+Week 1 runs now, unfunded, and its proof will be logged in the [changelog](#changelog) below.
+The later weeks will be dated here before they start. Testnet only, no real funds.
 
 **Goal:** a developer outside our team goes from an empty testnet account to a repaid loan — and a
 higher limit — using only a public guide. Today nobody can do that, our team included.
@@ -102,13 +103,12 @@ after a repaid loan needs no redeployment.
 
 | week | work |
 |---|---|
-| 1 · 15–21 Dec | apply the fallback price route for CETES and diagnose XLM; authorize the current controller on the badge; lower the badge's minimum account age on testnet; extend TTLs; server-side score and account age for test badges; changelog #1 |
-| 2 · 22–28 Dec | test-CETES drip; SDK reads, deposit and borrow; score service counts completed repayments; changelog #2 |
-| 3 · 29 Dec–4 Jan | SDK repay and withdraw; one-command example with the limit increase; integration guide; "Try it" page; CI run on testnet; changelog #3 |
-| 4 · 5–13 Jan | the outside developer runs the guide; fixes; video; final report |
+| 1 · now, from 14 Dec | apply the fallback price route for CETES and diagnose XLM; authorize the current controller on the badge; lower the badge's minimum account age on testnet; extend TTLs; server-side score and account age for test badges; changelog #1 |
+| 2 · to be dated | test-CETES drip; SDK reads, deposit and borrow; score service counts completed repayments; changelog #2 |
+| 3 · to be dated | SDK repay and withdraw; one-command example with the limit increase; integration guide; "Try it" page; CI run on testnet; changelog #3 |
+| 4 · to be dated | the outside developer runs the guide; fixes; video; final report |
 
-No work is planned on 24–25 December or 31 December–1 January. If time runs short, the
-repayment-aware score is cut first, and the report says so.
+If time runs short, the repayment-aware score is cut first, and the report says so.
 
 ## Out of scope
 
@@ -143,3 +143,10 @@ stellar contract invoke --id $BADGE --network testnet --source-account <YOUR_ACC
 ```
 
 Addresses of every live contract: the table at the top of the [README](../README.md).
+
+## Changelog
+
+One entry per week: the date, what was done, the transaction hashes and the commands to check
+them, and what was left undone.
+
+_No entries yet. Week 1 is in progress._
