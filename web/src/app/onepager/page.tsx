@@ -6,7 +6,13 @@
  * The attachment referenced by docs/private/outreach-emails.md. Light, single
  * page, print-to-PDF from the browser ("print" button → Save as PDF). Kept as a
  * route (not a static PDF) so the evidence stays in sync with the live deploy.
+ *
+ * Archived on 2026-12-14: it describes the June 2026 design (financial
+ * inclusion, consumer credit). It is no longer linked from the landing and
+ * stays only so that links already sent still resolve.
  */
+
+import Link from "next/link";
 
 const CONTRACT_ID = "CDLLO7QEPX2FGOF4VVEV7ISD7PL6FGEBO4N7XMGSIPVULOW43DZRHWVD";
 
@@ -14,6 +20,15 @@ export default function OnePagerPage() {
   return (
     <main className="min-h-screen bg-white text-zinc-900 antialiased print:p-0">
       <div className="max-w-3xl mx-auto px-8 py-10 print:py-4">
+        <p className="mb-6 rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-xs text-amber-900">
+          Archived page, written in June 2026 for an earlier design. Vigente today is a credit
+          engine that platforms embed: it lends only against collateral, on testnet. Current
+          description:{" "}
+          <Link href="/" className="underline">
+            vigenteprotocol.tech
+          </Link>
+          .
+        </p>
         <div className="flex items-start justify-between mb-6">
           <div>
             <h1 className="text-2xl font-bold tracking-tight">Vigente</h1>

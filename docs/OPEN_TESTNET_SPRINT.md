@@ -94,8 +94,9 @@ after a repaid loan needs no redeployment.
    issuer's sandbox, reaches any funded testnet account, with a per-account cap.
 8. **Defaults can be recorded.** The current controller (`CCQDYAIN…NYJ6`) is authorized on the
    badge, so an insolvent liquidation marks the default; the hash is published.
-9. **Nothing expires mid-test.** Contract TTLs are extended past 13 April 2027, and an alert
-   fires if a collateral price is stale for more than an hour.
+9. **Nothing expires mid-test.** Contract TTLs are extended past 13 April 2027. A price monitor
+   runs every 15 minutes in this repository's public CI and opens a public issue when a
+   collateral price is more than an hour old.
 10. **A public "Try it on testnet" page** lists the steps and shows live status: prices, the
     pause flag and free pool liquidity.
 11. **On review day,** a brand-new account completes deposit → borrow → repay; all hashes are
@@ -106,8 +107,8 @@ after a repaid loan needs no redeployment.
 1. **SDK.** A minimal TypeScript SDK in this repository for the deployed contracts: read a
    borrower's limit and position; deposit, borrow, repay, withdraw.
 2. **One command.** The example goes: new keypair → funded → test badge → test CETES → deposit →
-   borrow → repay in full → limit read again. It prints every hash and the limit before and
-   after.
+   borrow → repay in full → limit read again. It prints every hash, and the badge score and the
+   limit read on-chain before and after.
 3. **The loop.** The score service counts completed repayments on our controller and re-issues
    the badge.
 4. **Demo rule, stated in the guide.** On testnet, one completed loan moves an account up one
@@ -119,10 +120,13 @@ after a repaid loan needs no redeployment.
 ## D3 · Outsider test, fixes and report
 
 1. **Who.** One developer outside the team, from their own testnet account. We will ask the
-   Stellar Chile chapter to choose them, so we do not pick our own tester.
+   Stellar Chile chapter to choose them, so we do not pick our own tester. If the chapter has not
+   named anyone by day 10 of the sprint, we name an independent developer outside the team in the
+   changelog before week 3 starts.
 2. **Pass mark.** A repaid loan and a higher limit, using only the guide and the public issue
    tracker.
-3. **Every problem they hit** becomes a public issue, and is fixed or documented.
+3. **Every problem they hit** becomes a public issue, and is fixed or documented before the
+   sprint ends.
 4. **Report.** A two-minute video of the flow and a final report — what worked, what failed,
    what is left — in this repository.
 
@@ -134,11 +138,11 @@ Each step has its work, a condition anyone can check, and the proof that goes in
 |---|---|---|---|
 | before the sprint · now, from 14 Dec, unfunded | apply the price route for CETES and diagnose XLM; authorize the current controller on the badge; lower the badge's minimum account age on testnet; extend TTLs; server-side score and account age for test badges | `lastprice` for CETES through the pool's oracle returns a fresh price; a new account gets an entry-tier badge; a score sent by the client is ignored; the controller can record a default | changelog #1: every hash, the two read commands below and the commit |
 | week 1 · to be dated | test-CETES drip; SDK reads, deposit and borrow | an account created that day gets an entry-tier badge and test CETES, and borrows through the SDK | changelog #2: that account's hashes and the commit |
-| week 2 · to be dated | SDK repay and withdraw; the score service counts completed repayments; one-command example; CI run on testnet | one command goes from a new keypair to a repaid loan and a higher limit | changelog #3: the public CI log, with the limit before and after |
-| week 3 · to be dated | integration guide; "Try it on testnet" page; stale-price alert; the outside developer starts | the page and the guide are public, and a test alert reaches us | changelog #4: the page URL, the guide and the alert drill |
-| week 4 · to be dated | the outside developer runs the guide; fixes; video; final report | their repaid loan and higher limit, using only the guide and the issue tracker | changelog #5: their hashes and notes, the video and the report |
+| week 2 · to be dated | SDK repay and withdraw; the score service counts completed repayments; one-command example; CI run on testnet | one command goes from a new keypair to a repaid loan and a higher limit | changelog #3: the public CI log, with the badge score and the limit before and after |
+| week 3 · to be dated | integration guide; "Try it on testnet" page; price monitor in public CI; the outside developer is named and starts | the page and the guide are public, and the monitor has opened an issue in a drill | changelog #4: the page URL, the guide and the drill issue |
+| week 4 · to be dated | the outside developer runs the guide; fixes; video; final report | their repaid loan and higher limit, using only the guide and the issue tracker | changelog #5: their account, hashes and notes, the video and the report |
 
-If time runs short, the repayment-aware score is cut first, and the report says so.
+If a week slips, that week's changelog says so.
 
 ## Out of scope
 

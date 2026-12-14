@@ -398,7 +398,6 @@ const es = {
   footContact: "contacto",
   footApp: "app",
   footPassport: "pasaporte",
-  footOnePager: "one-pager",
   footOnchain: "on-chain",
   footDisclaimer:
     "vigente protocol está en testnet. nada en esta página constituye asesoría financiera. los LTV mostrados son los del contrato en testnet y pueden cambiar en un piloto; la tasa la fija la utilización del pool.",
@@ -761,7 +760,6 @@ const en: LandingCopy = {
   footContact: "contact",
   footApp: "app",
   footPassport: "passport",
-  footOnePager: "one-pager",
   footOnchain: "on-chain",
   footDisclaimer:
     "vigente protocol is on testnet. nothing on this page is financial advice. the LTVs shown are the testnet contract's and may change in a pilot; the rate comes from pool utilization.",

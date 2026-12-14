@@ -1210,9 +1210,6 @@ function Footer() {
           <Link href="/passport" className="text-[#9AA3A0] transition-colors hover:text-[#E8ECEA]">
             {t.footPassport}
           </Link>
-          <Link href="/onepager" className="text-[#9AA3A0] transition-colors hover:text-[#E8ECEA]">
-            {t.footOnePager}
-          </Link>
           <a
             href={CONTRACT_URL}
             target="_blank"

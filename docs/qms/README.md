@@ -1,5 +1,10 @@
 # Vigente — Sistema de Gestión de la Calidad (SGC)
 
+> **Nota, 14 de diciembre de 2026.** Este sistema se escribió en junio de 2026 para un diseño
+> anterior: crédito al consumo, con foco en inclusión financiera. Hoy Vigente es un motor de
+> crédito que integran plataformas: presta solo con garantía y corre en testnet. Los estándares de
+> protección al cliente se conservan como referencia para esas plataformas.
+
 Marco de calidad total para una startup de inclusión financiera responsable. No
 es marketing de impacto: son estándares verificables, controles operativos y
 gates por release. Construido para que un financiador (SCF, CAF, SDF) o un socio
