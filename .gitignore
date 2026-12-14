@@ -41,3 +41,6 @@ web/asset.json
 # node_modules del keeper: el lock si se versiona, los modulos no
 .github/keeper/node_modules/
 .github/keeper/ttl-check.ts
+
+# Borradores sin titulo del editor (VS Code): nunca son parte del repo.
+Untitled-*.txt
