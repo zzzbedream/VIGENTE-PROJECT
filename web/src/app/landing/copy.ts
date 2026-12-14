@@ -136,7 +136,7 @@ const es = {
     {
       tag: "emisor de activos tokenizados",
       title: "quien emite el bono y quiere que sirva de garantía",
-      body: "en octubre, redstone contó 3.560 millones de dólares en activos del mundo real tokenizados en stellar, y solo cerca del 0,1 % funcionando como colateral; un mercado de CETES que midió tenía 100 mil dólares en USDC para prestar y 34 prestados. tu instrumento no está quieto por falta de prestamistas: está quieto porque los prestatarios no llegan a él, y porque aceptarlo con seguridad exige precio continuo y controles de riesgo de emisor que casi nadie construyó. nosotros los construimos a propósito — tope por activo y por usuario exigidos al desplegar, ruta de salida con destino inmutable, y el contrato revierte antes que operar con un precio que no pudo validar.",
+      body: "en octubre, redstone contó 3.560 millones de dólares en activos del mundo real tokenizados en stellar, y solo cerca del 0,1 % funcionando como colateral; un mercado de CETES que midió tenía 100 mil dólares en USDC para prestar y 34 prestados. hay capacidad para prestar contra tu instrumento y casi nadie la usa: un tenedor anónimo tiene pocas razones para pedir prestado contra un bono que puede rescatar con el emisor a bajo costo. el crédito tiene sentido dentro de una plataforma que conoce al prestatario y le fija un límite — es nuestro caso, y todavía falta probarlo. aceptar tu bono con seguridad exige además precio continuo y controles de riesgo de emisor que casi nadie construyó. nosotros los construimos a propósito — tope por activo y por usuario exigidos al desplegar, ruta de salida con destino inmutable, y el contrato revierte antes que operar con un precio que no pudo validar.",
     },
     {
       tag: "usuario final",
@@ -499,7 +499,7 @@ const en: LandingCopy = {
     {
       tag: "tokenized-asset issuer",
       title: "whoever issues the bond and wants it to work as collateral",
-      body: "in october, redstone counted $3.56B of tokenized real-world assets on stellar, and only about 0.1% of it working as collateral; a CETES market it tracked had $100K of USDC to lend and $34 borrowed. your instrument is not idle for lack of lenders: it is idle because borrowers don't reach it, and because accepting it safely requires continuous pricing and issuer-risk controls almost nobody built. we built them deliberately — per-asset and per-user caps enforced at deployment, an exit route whose destination is fixed at init with no setter, and a contract that reverts rather than operate on a price it could not validate.",
+      body: "in october, redstone counted $3.56B of tokenized real-world assets on stellar, and only about 0.1% of it working as collateral; a CETES market it tracked had $100K of USDC to lend and $34 borrowed. there is capacity to lend against your instrument and almost nobody uses it: an anonymous holder has little reason to borrow against a bond it can redeem with the issuer at little cost. credit makes sense inside a platform that knows the borrower and sets its limit — our case, still to be proven. accepting your bond safely also takes continuous pricing and issuer-risk controls almost nobody built. we built them deliberately — per-asset and per-user caps enforced at deployment, an exit route whose destination is fixed at init with no setter, and a contract that reverts rather than operate on a price it could not validate.",
     },
     {
       tag: "end user",

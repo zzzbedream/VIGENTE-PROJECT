@@ -23,9 +23,14 @@ cheaper exists on the ledger and nothing reads it.**
 US$ 5 billion in early November 2026 ([SDF, Q3 2026 report](https://stellar.org/blog/foundation-news/q3-2026-the-rail-put-to-work)).
 In October, RedStone found about 0.1 % of the US$ 3.56 billion it tracked working as collateral.
 The one live lender it found, Templar (which takes Stellar assets over a bridge to NEAR), had
-US$ 100,000 of USDC supplied in its CETES market and US$ 34 borrowed
-([RedStone research, October 2026](https://redstone.finance/research/next-phase-rwa-stellar-2026/)).
-Lenders exist; borrowers do not reach them.
+US$ 100,000 of USDC supplied in each of its CETES and USTRY markets, with US$ 34 and US$ 223
+borrowed, while its larger market against an AAA-CLO fund was 98.8 % borrowed, which RedStone
+reads as a looped carry trade
+([RedStone research, data as of 16 October 2026](https://redstone.finance/research/next-phase-rwa-stellar-2026/)).
+Capacity to lend against these bonds exists and almost nobody uses it: an anonymous holder has
+little reason to borrow against a bond it can redeem with the issuer at little cost. Credit
+against them makes sense inside a platform that knows the borrower and sets a limit for it — the
+case Vigente is built for, and still to be proven.
 
 Read-only reads of three lending pools on mainnet, 30 November 2026: the YieldBlox pool on Blend
 ([`CCCCIQSD…YFS`](https://stellar.expert/explorer/public/contract/CCCCIQSDILITHMM7PBSLVDT5MISSY7R26MNZXCX4H7J5JQ5FPIYOGYFS))

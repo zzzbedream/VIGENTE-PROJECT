@@ -1,14 +1,41 @@
 # Open testnet — sprint plan and acceptance criteria
 
 **Status, 14 December 2026:** the 15 December start depended on funding that was not approved.
-Week 1 runs now, unfunded, and its proof will be logged in the [changelog](#changelog) below.
-The later weeks will be dated here before they start. Testnet only, no real funds.
+The part of the plan that needs no funding runs now, and its proof will be logged in the
+[changelog](#changelog) below. Weeks 1 to 4 will be dated here before they start. Testnet only,
+no real funds.
 
 **Goal:** a developer outside our team goes from an empty testnet account to a repaid loan — and a
 higher limit — using only a public guide. Today nobody can do that, our team included.
 
 The acceptance criteria below are written before the work starts, on purpose: each one can be
 checked by someone outside the team with a transaction hash, a command or a URL.
+
+## How this differs from other lenders on Stellar
+
+| | terms are set | collateral |
+|---|---|---|
+| a Blend pool | per asset: every borrower gets the same collateral factor for the same asset | yes |
+| Templar, on NEAR, with Stellar assets bridged | per market | yes |
+| Lendoor | per wallet, as a credit limit | none: it lends unsecured |
+| Vigente | per borrower: a loan-to-value of 60, 75 or 85 % read from an on-chain reputation badge | yes, in front of an isolated Blend pool |
+
+Vigente does not compete with Blend's liquidity: it sits in front of a Blend pool and adds what
+the pool cannot express, a loan-to-value per borrower. On testnet, two accounts with identical
+collateral, in the same block and on the same contract, can borrow in the exact ratio of their
+tiers, 8500 to 7500 ([README](../README.md#reputation-actually-changes-the-credit)). For
+issuer-controlled assets it also enforces per-asset and per-user caps, and its price feed reverts
+rather than use a price it cannot validate.
+
+Lending against tokenized bonds from Stellar is already offered, and almost nobody uses it. In RedStone's data for 16 October 2026, Templar had US$ 100,000 of USDC supplied in each of
+its CETES and USTRY markets, with US$ 34 and US$ 223 borrowed, while its larger market against an
+AAA-CLO fund was 98.8 % borrowed
+([RedStone research](https://redstone.finance/research/next-phase-rwa-stellar-2026/)). An
+anonymous holder has little reason to borrow against a bond it can redeem with the issuer at
+little cost. Credit against these bonds can make sense inside a platform that knows the borrower
+and sets a limit for it: for example, a business that keeps its treasury in tokenized bonds and
+needs dollars for a few days. Whether such borrowers exist is what we are asking platforms now;
+this sprint gives them something to test.
 
 ## Where it stands — measured 1 December 2026, 01:45 UTC
 
@@ -101,12 +128,15 @@ after a repaid loan needs no redeployment.
 
 ## Plan by week
 
-| week | work |
-|---|---|
-| 1 · now, from 14 Dec | apply the fallback price route for CETES and diagnose XLM; authorize the current controller on the badge; lower the badge's minimum account age on testnet; extend TTLs; server-side score and account age for test badges; changelog #1 |
-| 2 · to be dated | test-CETES drip; SDK reads, deposit and borrow; score service counts completed repayments; changelog #2 |
-| 3 · to be dated | SDK repay and withdraw; one-command example with the limit increase; integration guide; "Try it" page; CI run on testnet; changelog #3 |
-| 4 · to be dated | the outside developer runs the guide; fixes; video; final report |
+Each step has its work, a condition anyone can check, and the proof that goes in the changelog.
+
+| when | work | done when | proof |
+|---|---|---|---|
+| before the sprint · now, from 14 Dec, unfunded | apply the price route for CETES and diagnose XLM; authorize the current controller on the badge; lower the badge's minimum account age on testnet; extend TTLs; server-side score and account age for test badges | `lastprice` for CETES through the pool's oracle returns a fresh price; a new account gets an entry-tier badge; a score sent by the client is ignored; the controller can record a default | changelog #1: every hash, the two read commands below and the commit |
+| week 1 · to be dated | test-CETES drip; SDK reads, deposit and borrow | an account created that day gets an entry-tier badge and test CETES, and borrows through the SDK | changelog #2: that account's hashes and the commit |
+| week 2 · to be dated | SDK repay and withdraw; the score service counts completed repayments; one-command example; CI run on testnet | one command goes from a new keypair to a repaid loan and a higher limit | changelog #3: the public CI log, with the limit before and after |
+| week 3 · to be dated | integration guide; "Try it on testnet" page; stale-price alert; the outside developer starts | the page and the guide are public, and a test alert reaches us | changelog #4: the page URL, the guide and the alert drill |
+| week 4 · to be dated | the outside developer runs the guide; fixes; video; final report | their repaid loan and higher limit, using only the guide and the issue tracker | changelog #5: their hashes and notes, the video and the report |
 
 If time runs short, the repayment-aware score is cut first, and the report says so.
 
@@ -149,4 +179,4 @@ Addresses of every live contract: the table at the top of the [README](../README
 One entry per week: the date, what was done, the transaction hashes and the commands to check
 them, and what was left undone.
 
-_No entries yet. Week 1 is in progress._
+_No entries yet. The part before the sprint is in progress._
