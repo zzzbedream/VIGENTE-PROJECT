@@ -89,12 +89,10 @@ Esto es importante: **no te tires a construir el cliente completo.** Para la sub
 Es simple porque en onramps, **pasando `walletAddress`, Etherfuse crea la cuenta y la
 trustline por nosotros**.
 
-### 🟢 4. El cliente completo lo **diseñás**, no lo construís
+### 🟢 4. El cliente completo se diseña primero
 
-Webhooks con HMAC, pre-checks, idempotencia y conciliación de fees son ~85–100 h y
-corresponden al **Tranche 2** de la propuesta del grant. Construirlo ahora significa trabajo
-que no se puede imputar al presupuesto (el SCF no financia trabajo ya realizado). **Documentá
-el diseño**: es lo que sostiene la credibilidad del T2 ante el panel.
+Webhooks con HMAC, pre-checks, idempotencia y conciliación de fees son ~85–100 h. El diseño se
+documenta antes de escribir el código.
 
 ## 4. El pool propio está activo — y cómo se llegó ahí
 

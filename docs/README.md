@@ -53,12 +53,10 @@ protocol can audit that the project protects the end user. Start at [qms/README.
 
 ## What is not here, and why
 
-The business plan, PRD, tranche deliverable specs, management roadmap and the resubmission
-feedback log all described the **pre-pivot** product — a credit-signal oracle sold to third
-parties, with a Chilean payment-processor go-to-market — or budget figures the current
-submission supersedes. Keeping them public meant shipping documents that contradicted the
-product, the landing page and the live submission at the same time, so they were moved out of
-the public tree on 2026-08-16.
+The business plan, the PRD and the management roadmap described the **pre-pivot** product: a
+credit-signal oracle sold to third parties, with a Chilean payment-processor go-to-market.
+Keeping them public meant shipping documents that contradicted the product and the landing
+page, so they were moved out of the public tree on 2026-08-16.
 
 Nothing was destroyed: they remain in the working copy under `docs/private/superseded/` and in
 this repository's git history.
