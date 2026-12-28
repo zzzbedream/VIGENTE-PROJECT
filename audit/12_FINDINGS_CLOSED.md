@@ -1,5 +1,35 @@
 # 12 — Findings closed (2026-09-02)
 
+> **Update — 28 December 2026.** Two open findings added, one fix exercised on-chain.
+>
+> - **New, open — the cap in `sweep_interest` uses the wrong scale.** Severity: Medium (it can block
+>   repayments; no funds can be taken). The function pays the interest the pool counts and our books do
+>   not, and a cap is meant to stop anyone from paying real user debt through it. The controller
+>   converts its position with nine decimals (`D_RATE_SCALAR`, `margin-controller/src/lib.rs:564`, used
+>   at `:1853`); the pool expresses `d_rate` with twelve. The residual comes out a thousand times too
+>   large, so the cap does not bind. Measured on `CCQDYAIN…` on 28 December, with 170 USDC of debt:
+>   `get_interest_residual` returned 169,860 USDC and the real residual was 0.03.
+>   **What it allows:** a third party can pay, with their own money, pool debt that belongs to users,
+>   while our books still show it. If they pay all of it, the pool rejects any further repayment (error
+>   `#1219`, simulated on 28 December): users could not repay, and positions could not be liquidated,
+>   until someone borrows again.
+>   **What it does not allow:** taking funds out. The only destination is a repayment to the pool.
+>   **Why the tests missed it:** the mock pool uses the same nine decimals (`src/test.rs:87`), so the
+>   test agreed with the bug. The fix is that constant, plus a mock with the pool's real scale; it needs
+>   a new generation.
+> - **New in this register, open — the aggregator accepts a deviation limit of zero, which switches the
+>   guard off.** `validate_route` has a ceiling (5,000 bps) and no floor
+>   (`oracle-aggregator/src/lib.rs:782`). Setting it takes the admin key and the 48-hour timelock. We
+>   used it on purpose on the XLM route on 28 December, to let one fresh price through; the limit goes
+>   back to 2,000 bps on 30 December. It belongs to the H-03 redesign.
+> - **N-01's fix has now run on-chain.** After the last borrower on `CCQDYAIN…` repaid, the pool still
+>   counted 0.03 USDC of interest. `sweep_interest` paid it
+>   ([49602ac0](https://stellar.expert/explorer/testnet/tx/49602ac0e3028c526b097636e3235e5b097b99d73982f0e7a95323045654e85b)) and the full 2,000 CETES could then be withdrawn
+>   ([e14d6b54](https://stellar.expert/explorer/testnet/tx/e14d6b5472cdaef65b0e64adaa7fdb76cbd071869b26e24e5b13a611ab291caf)). The exit that was blocked on v2 works here. Its cap does not,
+>   as described above. `sweep_seized` has still not run on-chain.
+> - **Pricing on testnet is back.** The feed publishes the peso again; routes and hashes are in the
+>   [sprint changelog](../docs/OPEN_TESTNET_SPRINT.md#changelog).
+>
 > **Update — 25 November 2026.** This file is dated 2 September and is behind the code. The
 > body below is kept as the record; this block says what changed.
 >

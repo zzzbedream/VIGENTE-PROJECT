@@ -49,10 +49,10 @@ repeating addresses. If a document disagrees with this table, this table is righ
 | Contract | ID | What it does | Status |
 |---|---|---|---|
 | **`margin-controller`** | [`CCQDYAIN…NYJ6`](https://stellar.expert/explorer/testnet/contract/CCQDYAINLCBYBVMU4TAESACSMX4KTMSK3UFTHYIOLBIFBFPF2LCYNYJ6) | Sets each user's LTV from their reputation, then forwards to the pool. USDC debt | **current** (v4) |
-| `margin-controller`, peso debt | [`CARG2RUN…XT7G`](https://stellar.expert/explorer/testnet/contract/CARG2RUNATN53FU6AGIWD2UE4ZPOUOLNUDIUECO3DSZMUNBYUEOAXT7G) | Same binary as v4, configured with a peso token (MEXe, issuer sandbox) as the debt asset | **deployed, no loan made yet** |
+| `margin-controller`, peso debt | [`CARG2RUN…XT7G`](https://stellar.expert/explorer/testnet/contract/CARG2RUNATN53FU6AGIWD2UE4ZPOUOLNUDIUECO3DSZMUNBYUEOAXT7G) | Same binary as v4, configured with a peso token (MEXe, issuer sandbox) as the debt asset | **first loan 28 December 2026** |
 | `margin-controller`, previous | [`CAH2BHAE…C75W`](https://stellar.expert/explorer/testnet/contract/CAH2BHAEBYUCVQ4UQGNZKCLDD2KLP7GY3F2PWMNMXOZ7S54WLHG3C75W) | v3. Still live, with test positions open; the ratio measurements in `audit/12` were taken here | **superseded 2026-10-28, still live** |
 | **`oracle-aggregator`** | [`CCG6EAGO…FQH4`](https://stellar.expert/explorer/testnet/contract/CCG6EAGO3VJIEP6DCY3WTNCNO4KCBQM2D6TXSAFOFRV67ZSBBXX2FQH4) | Our SEP-40 feed: per-asset routes, 48h timelock, staleness and deviation guards | **active** |
-| **Vigente pool** | [`CDYUHA3T…HNUI`](https://stellar.expert/explorer/testnet/contract/CDYUHA3TPDCAP5FAJMVPMFDW35ZCPSUV2ND2K2G5EB3QYMUDERKPHNUI) | Isolated Blend pool wired to our aggregator. Four reserves: USDC, XLM, CETES (issuer sandbox) and a test vault share we issued ourselves | **`status: 0`** |
+| **Vigente pool** | [`CDYUHA3T…HNUI`](https://stellar.expert/explorer/testnet/contract/CDYUHA3TPDCAP5FAJMVPMFDW35ZCPSUV2ND2K2G5EB3QYMUDERKPHNUI) | Isolated Blend pool wired to our aggregator. Five reserves: USDC, XLM, CETES and MEXe (both from the issuer's sandbox) and a test vault share we issued ourselves | **`status: 0`** |
 | **`vigente-badge` v3** | [`CDLLO7QE…HWVD`](https://stellar.expert/explorer/testnet/contract/CDLLO7QEPX2FGOF4VVEV7ISD7PL6FGEBO4N7XMGSIPVULOW43DZRHWVD) | Soulbound reputation. `mint` needs 3-of-5 ed25519 signatures verified on-chain | **active** |
 | Reflector | `CCYOZJCO…RN63` | Upstream price source — **third party**, not ours | — |
 
@@ -102,6 +102,9 @@ year that it says today.
 | Borrow through the controller | [`e85cb1a6`](https://stellar.expert/explorer/testnet/tx/e85cb1a6f9786ff95068c80acb9ca56da3a70670f371c0167b09526f68d78692) |
 | Repay → debt reaches zero | [`a1436a2d`](https://stellar.expert/explorer/testnet/tx/a1436a2dc0a48948aee5a36179366af27e835d475fcf44f90a2f389ecc7c5305) |
 | Withdraw collateral | [`c07ed1a2`](https://stellar.expert/explorer/testnet/tx/c07ed1a2bad54897ba3cd5d057eb0fa2e6c07f49b4b2aa727255e7a9b8668e2f) |
+| **A loan against a tokenized bond:** 2,000 CETES deposited, 70 USDC borrowed (28 October 2026) | [`296c8281`](https://stellar.expert/explorer/testnet/tx/296c82812ac0b92de2be8175917f65230240339b1c20f831f509a6ca80d5e95f) · [`4224d9c7`](https://stellar.expert/explorer/testnet/tx/4224d9c7996f72bd969ecfb790895d67ed8d7b423050ac69a85bf2a56eb324d9) |
+| The same loan repaid and the 2,000 CETES withdrawn (28 December 2026) | [`2be89695`](https://stellar.expert/explorer/testnet/tx/2be896952c15a84ddbc62b3a30792ecba49aed2ab0e7e0ac51b8e98b97b80737) · [`e14d6b54`](https://stellar.expert/explorer/testnet/tx/e14d6b5472cdaef65b0e64adaa7fdb76cbd071869b26e24e5b13a611ab291caf) |
+| First loan in a peso token: 50 MEXe against 80 CETES | [`f004cd52`](https://stellar.expert/explorer/testnet/tx/f004cd528be63b5ab1b7094250ba10b9e89c4fe60141ba36607535cd00630dee) |
 | **Admin pauses the contract** | [`e8803f60`](https://stellar.expert/explorer/testnet/tx/e8803f60719d78e29dfcc4b593b8e687e4c93d2c49092701d132ef3dc9d12a82) |
 | **User withdraws everything anyway, while paused** | [`d370b84a`](https://stellar.expert/explorer/testnet/tx/d370b84aab83cce899a3d944e7f9916520a202bdc4a4258e4a465d6006b6ba32) |
 
@@ -124,9 +127,9 @@ below.
 ### Non-custodial is a property of the code, not a promise
 
 The admin's strongest lever is `pause()`, and it **cannot trap funds**: `withdraw_collateral`,
-`repay` and `liquidate` never read the pause flag. The two last transactions in the table show
-it under adversarial conditions — the admin pauses, and the user still withdraws their entire
-collateral in the next block.
+`repay` and `liquidate` never read the pause flag. The last two transactions in the table show it
+under adversarial conditions: the admin pauses and, twenty seconds later, the user still withdraws
+the 800 XLM they had left.
 
 Full inventory of what the admin can and cannot do:
 [`contracts/margin-controller/README.md`](contracts/margin-controller/README.md).
@@ -190,28 +193,27 @@ to a feed we operate. Full design, including the off-chain half and the trust bo
 
 This section is what makes the rest of the document credible.
 
-*(Updated 25 and 30 November 2026. Before 25 November this list still said liquidation seized
+*(Updated 28 December 2026. Before 25 November this list still said liquidation seized
 the whole position, that there was no per-user cap and that collateral was XLM only. All three
 had been built by then; the list was behind the code.)*
 
 - **Origination fee module** — `borrow` disburses the full amount, no deduction.
-- **A loan in pesos.** The controller that lends a peso token is deployed and configured; its
-  reserve is not active and no loan has been made.
+- **Interest for the borrower.** The controller tracks principal only, so a borrower returns what
+  they borrowed and nothing else. The pool does accrue interest on our aggregate position, and
+  today the project pays it. Passing it on to the borrower is still to be built.
 - **A liquidation on the current controller.** Liquidation is proportional — at most half the
   debt per call, and the rest of the collateral stays with the borrower, unless the position is
   insolvent: then all of its collateral is seized and the remaining debt is recorded as bad
   debt — and a partial liquidation ran on testnet on the previous instance
   ([`2f4eae27`](https://stellar.expert/explorer/testnet/tx/2f4eae27e7ba653c9bb12e82c6d9f079d2e667304c6f6904c80b36a2d5f3f7c4):
   health went from 99 to 120). None has run on the current one.
-- **Third-party tokenized assets beyond one issuer's sandbox.** CETES from the Etherfuse sandbox
-  is listed as collateral on testnet, and was priced and used as collateral until the testnet
-  price feed for the Mexican peso went down (next item). The other tokenized asset in the pool is
-  a test vault share we issued ourselves.
-- **Collateral pricing on testnet, today.** As of 30 November 2026 only USDC prices through the
-  pool's oracle. CETES returns no price because the testnet FX feed stopped publishing the peso;
-  a fallback route is queued and can be applied. XLM fails with an error we have not diagnosed
-  yet, and the test vault share is past its validity window. Until this is fixed, no new loan
-  can be opened — ours included.
+- **Third-party tokenized assets beyond one issuer's sandbox.** CETES, used as
+  collateral, and MEXe, used as debt, come from the Etherfuse sandbox. The other tokenized asset in
+  the pool is a test vault share we issued ourselves.
+- **Price guards at their normal setting.** USDC, XLM, CETES and MEXe price through the pool's
+  oracle again since 28 December 2026. To get there, the deviation guard on XLM is off until 30
+  December, and the ones on CETES and the peso went from 5 % to 10 %. The test vault share is past
+  its validity window and has no price.
 - **A production fiat-ramp client.** A sandbox client runs on-ramp orders and a swap; idempotent
   retries and webhook verification are not built.
 - **Issuer-freeze handling and bad-debt cover on-chain.** Written and tested; not deployed.
@@ -219,9 +221,6 @@ had been built by then; the list was behind the code.)*
   their sandbox, created by accepting their online terms. Nothing has been signed for production.
 - **A borrowing interface.** The web app scores an account and mints a reputation badge.
   Depositing, borrowing and repaying are contract calls and CLI only.
-- **Server-side scoring for the badge.** The score and account age the badge signs are computed
-  in the browser today and are not re-checked on the server; moving both to the server is the
-  first item of the open-testnet work.
 - **Repayments feeding the score.** Today the score is computed off-chain from the account's
   on-chain history; repaying a loan does not raise a borrower's limit yet.
 - **An independent audit.** The security review to date was internal — the author's own,
@@ -229,9 +228,10 @@ had been built by then; the list was behind the code.)*
   found on 2026-09-02, is in [`audit/10_SECURITY_REVIEW_REPORT.md`](audit/10_SECURITY_REVIEW_REPORT.md);
   the post-mortem of the 2026 Blend incidents and of our own findings is in
   [`audit/11_POSTMORTEM.md`](audit/11_POSTMORTEM.md) · [`audit/12_FINDINGS_CLOSED.md`](audit/12_FINDINGS_CLOSED.md).
-  Open as of 25 November 2026: **H-03** (deviation guard), **M-07** (single-key admin) and a
-  check of the tier ladder against the pool's reserve factors, opened on 9 November; **M-01**
-  and **M-05** are half closed. The current state of each is at the top of `audit/12`.
+  Open as of 28 December 2026: **H-03** (deviation guard), **M-07** (single-key admin), a check
+  of the tier ladder against the pool's reserve factors, opened on 9 November, and the cap in
+  `sweep_interest`, which uses the wrong scale, opened on 28 December; **M-01** and **M-05** are
+  half closed. The current state of each is at the top of `audit/12`.
 - **Mainnet** — testnet by design, until that independent audit exists.
 - **External users** — every account here is ours or a labelled synthetic. No TVL.
 
@@ -265,8 +265,8 @@ npm run validate-t1     # JSON status report for reviewers
 ## Status and roadmap
 
 **Stellar testnet.** The credit cycle has run end to end on our own pool with our own oracle;
-evidence above and in [`audit/08_POOL_ACTIVATION.md`](audit/08_POOL_ACTIVATION.md). New loans are
-paused until collateral pricing on testnet is restored.
+evidence above and in [`audit/08_POOL_ACTIVATION.md`](audit/08_POOL_ACTIVATION.md). Collateral
+pricing on testnet is back since 28 December 2026, and new loans can be opened.
 
 Built since this section was first written, without funding: proportional liquidation,
 per-user caps, custody property tests, the first tokenized asset listed and priced, and a
