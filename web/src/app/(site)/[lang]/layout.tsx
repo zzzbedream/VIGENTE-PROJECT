@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { landing } from "@/content/landing";
 import { bricolage } from "@/fonts";
+import { BRAND } from "@/lib/brand";
 import { HTML_LANG, isLang, LANGS, type Lang } from "@/lib/langs";
 import { PAPER, THEME_SCRIPT } from "@/lib/theme";
 import "../site.css";
@@ -44,7 +45,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     openGraph: {
       type: "website",
-      siteName: "Vigente",
+      siteName: BRAND,
       title,
       description,
       url: `/${lang}`,

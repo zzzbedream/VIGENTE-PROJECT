@@ -275,6 +275,8 @@ unit tests unless the file is clearly an integration/live script.
 - Use `@/*` imports for `src/*`.
 - Prefer existing visual language: dark, restrained, green accent, compact
   protocol/demo surfaces. Avoid turning internal tools into marketing cards.
+- The brand is "Vigente Protocol" (`src/lib/brand.ts`) wherever the name stands
+  alone: header, footer, titles, cards. "Vigente" is only for running text.
 - Public copy lives in `src/content/landing/`; change Spanish, English and
   Portuguese together. The site itself does not use Tailwind or the wallet kit.
 - Wallet connection should flow through `useWalletKit`, not direct wallet-kit

@@ -31,7 +31,7 @@ export default function OnePagerPage() {
         </p>
         <div className="flex items-start justify-between mb-6">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight">Vigente</h1>
+            <h1 className="text-2xl font-bold tracking-tight">Vigente Protocol</h1>
             <p className="text-sm text-zinc-600">
               The missing credit primitive for Stellar — a threshold credit
               oracle for financial inclusion.

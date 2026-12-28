@@ -1,3 +1,5 @@
+import { BRAND } from "@/lib/brand";
+
 /**
  * El simbolo de Vigente: dos piezas y una ventana, sobre una grilla de 16.
  *
@@ -21,7 +23,7 @@ export function VigenteWordmark({ className = "" }: { className?: string }) {
   return (
     <span className={`flex items-center gap-2.5 text-slate-100 ${className}`}>
       <VigenteLogo className="h-7 w-7" />
-      <span className="text-[15px] font-semibold tracking-tight">Vigente</span>
+      <span className="text-[15px] font-semibold tracking-tight">{BRAND}</span>
     </span>
   );
 }

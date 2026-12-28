@@ -58,6 +58,17 @@
     grid-area: brand;
   }
 
+  /* El nombre va en dos lineas: en una no cabe junto al boton. */
+  .top .brand span {
+    width: min-content;
+    line-height: 1;
+  }
+
+  .top .brand svg {
+    width: 36px;
+    height: 36px;
+  }
+
   .top .button {
     grid-area: action;
     padding-inline: 16px;
@@ -183,8 +194,17 @@
 }
 
 @media (max-width: 380px) {
+  .top .brand {
+    gap: 8px;
+  }
+
+  .top .brand svg {
+    width: 30px;
+    height: 30px;
+  }
+
   .top .button {
-    padding-inline: 12px;
+    padding-inline: 10px;
     font-size: var(--t-caption);
     white-space: nowrap;
   }

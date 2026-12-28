@@ -7,6 +7,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { LANGS, landing, type Lang } from "../src/content/landing";
 import { PROOFS } from "../src/content/landing/links";
+import { BRAND } from "../src/lib/brand";
 
 const MAX_WORDS = 900;
 
@@ -38,7 +39,7 @@ test("los tres idiomas tienen exactamente las mismas piezas", () => {
 });
 
 test("ningun texto quedo vacio ni sin traducir", () => {
-  const shared = /^(Vigente|GitHub|X|USDC|\d.*|60 ?%|75 ?%|85 ?%)$/;
+  const shared = /^(Vigente Protocol|GitHub|X|USDC|\d.*|60 ?%|75 ?%|85 ?%)$/;
   const es = new Map(leaves(landing.es));
   for (const lang of ["en", "pt"] as const) {
     for (const [path, text] of leaves(landing[lang])) {
@@ -47,6 +48,15 @@ test("ningun texto quedo vacio ni sin traducir", () => {
         assert.ok(shared.test(text) || text !== es.get(path), `${lang}${path} igual al espanol`);
       }
     }
+  }
+});
+
+test("la marca va con el nombre completo cuando aparece sola", () => {
+  for (const lang of LANGS) {
+    assert.ok(landing[lang].meta.title.startsWith(`${BRAND} · `), `${lang}: titulo`);
+    assert.ok(landing[lang].a11y.home.startsWith(`${BRAND}, `), `${lang}: enlace al inicio`);
+    const alone = leaves(landing[lang]).filter(([, text]) => text.trim() === "Vigente");
+    assert.deepEqual(alone, [], `${lang}: nombre corto suelto`);
   }
 });
 

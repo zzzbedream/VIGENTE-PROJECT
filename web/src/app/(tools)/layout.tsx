@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { WalletKitProvider } from "@/contexts/WalletKitContext";
 import { bricolage } from "@/fonts";
+import { BRAND } from "@/lib/brand";
 
 export const viewport: Viewport = {
   themeColor: "#050505",
@@ -15,10 +16,10 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://vigenteprotocol.tech"),
   title: {
-    default: "Vigente · Testnet tools",
-    template: "%s · Vigente",
+    default: `${BRAND} · Testnet tools`,
+    template: `%s · ${BRAND}`,
   },
-  description: "Testnet tools for Vigente, a credit engine on Stellar. No external audit yet.",
+  description: `Testnet tools for ${BRAND}, a credit engine on Stellar. No external audit yet.`,
   robots: { index: false, follow: false },
   openGraph: { images: ["/og-en.png"] },
 };

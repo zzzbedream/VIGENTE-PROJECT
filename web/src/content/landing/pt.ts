@@ -2,7 +2,7 @@ import type { LandingCopy } from "./types";
 
 export const pt: LandingCopy = {
   meta: {
-    title: "Vigente · Crédito em dólar com garantia em títulos digitais",
+    title: "Vigente Protocol · Crédito em dólar com garantia em títulos digitais",
     description:
       "Motor de empréstimos na rede Stellar para fintechs, carteiras digitais e tesourarias da América Latina. Em rede de testes, sem auditoria externa.",
   },
@@ -10,7 +10,7 @@ export const pt: LandingCopy = {
     skip: "Pular para o conteúdo",
     languages: "Idioma do site",
     theme: "Alternar entre modo claro e escuro",
-    home: "Vigente, página inicial",
+    home: "Vigente Protocol, página inicial",
     newTab: "abre em outra aba",
   },
   cta: { full: "Pedir conversa de 20 minutos", short: "Conversa de 20 min" },
@@ -134,7 +134,7 @@ export const pt: LandingCopy = {
         body: "O relacionamento com seus clientes, a verificação de identidade, a interface dentro do seu produto e os títulos ou contas que queiram testar.",
       },
       {
-        title: "Vigente",
+        title: "Vigente Protocol",
         body: "Os contratos na rede de testes, a documentação técnica e o trabalho direto de quem os escreve.",
       },
     ],
@@ -147,7 +147,7 @@ export const pt: LandingCopy = {
       },
       {
         title: "Decisão conjunta",
-        body: "Escrevemos o que falta antes de movimentar dinheiro real, começando por uma auditoria externa.",
+        body: "Escrevemos o que falta antes de movimentar dinheiro real, começando pela auditoria externa.",
       },
     ],
   },

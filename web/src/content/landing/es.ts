@@ -2,7 +2,7 @@ import type { LandingCopy } from "./types";
 
 export const es: LandingCopy = {
   meta: {
-    title: "Vigente · Crédito en dólares contra bonos digitales",
+    title: "Vigente Protocol · Crédito en dólares contra bonos digitales",
     description:
       "Motor de préstamos sobre la red Stellar para fintechs, billeteras digitales y tesorerías de América Latina. En red de pruebas, sin auditoría externa.",
   },
@@ -10,7 +10,7 @@ export const es: LandingCopy = {
     skip: "Saltar al contenido",
     languages: "Idioma",
     theme: "Cambiar entre modo claro y oscuro",
-    home: "Vigente, inicio",
+    home: "Vigente Protocol, inicio",
     newTab: "se abre en otra pestaña",
   },
   cta: { full: "Pedir conversación de 20 minutos", short: "Conversar 20 min" },
@@ -134,7 +134,7 @@ export const es: LandingCopy = {
         body: "La relación con tus clientes, la verificación de identidad, la interfaz dentro de tu producto y los bonos o cuentas que quieran probar.",
       },
       {
-        title: "Vigente",
+        title: "Vigente Protocol",
         body: "Los contratos en la red de pruebas, la documentación técnica y el trabajo directo de quienes los escriben.",
       },
     ],

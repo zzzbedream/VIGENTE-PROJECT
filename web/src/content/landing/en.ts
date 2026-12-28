@@ -2,7 +2,7 @@ import type { LandingCopy } from "./types";
 
 export const en: LandingCopy = {
   meta: {
-    title: "Vigente · Dollar credit backed by digital bonds",
+    title: "Vigente Protocol · Dollar credit backed by digital bonds",
     description:
       "A lending engine on the Stellar network for Latin American fintechs, digital wallets and treasuries. On testnet, with no external audit yet.",
   },
@@ -10,7 +10,7 @@ export const en: LandingCopy = {
     skip: "Skip to content",
     languages: "Language",
     theme: "Switch between light and dark mode",
-    home: "Vigente, home",
+    home: "Vigente Protocol, home",
     newTab: "opens in a new tab",
   },
   cta: { full: "Request a 20-minute call", short: "20-minute call" },
@@ -134,7 +134,7 @@ export const en: LandingCopy = {
         body: "Client relationships, identity checks, the interface inside your product, and the bonds or accounts you want to test.",
       },
       {
-        title: "Vigente",
+        title: "Vigente Protocol",
         body: "The testnet contracts, the technical documentation and direct work from the people writing them.",
       },
     ],

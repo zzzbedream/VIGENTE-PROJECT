@@ -370,7 +370,7 @@ export default function V3Page() {
       <div className="max-w-3xl mx-auto space-y-6">
         {/* Top wallet bar — brand left, wallet right */}
         <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 bg-[#0d0f11] border border-white/5 rounded-2xl md:rounded-full px-4 py-3">
-          <Link href="/es" aria-label="Vigente, inicio">
+          <Link href="/es" aria-label="Vigente Protocol, inicio">
             <VigenteWordmark />
           </Link>
 
@@ -401,7 +401,7 @@ export default function V3Page() {
         </div>
 
         <header className="space-y-2">
-          <h1 className="text-3xl font-bold">Vigente — Threshold Credit Badge</h1>
+          <h1 className="text-3xl font-bold">Vigente Protocol — Threshold Credit Badge</h1>
           <p className="text-zinc-400">
             v3 demo: synthetic on-chain scoring + 3-of-5 threshold oracle mint
             contra <code className="text-[#22c55e]">CDLLO7QE…</code> en Stellar
