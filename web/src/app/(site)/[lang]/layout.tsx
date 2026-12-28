@@ -1,18 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import localFont from "next/font/local";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { landing } from "@/content/landing";
+import { bricolage } from "@/fonts";
 import { HTML_LANG, isLang, LANGS, type Lang } from "@/lib/langs";
 import { PAPER, THEME_SCRIPT } from "@/lib/theme";
 import "../site.css";
-
-const bricolage = localFont({
-  src: "../../../fonts/bricolage-grotesque.woff2",
-  weight: "200 800",
-  display: "swap",
-  variable: "--font",
-});
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://vigenteprotocol.tech";
 const OG_LOCALE: Record<Lang, string> = { es: "es_LA", en: "en_US", pt: "pt_BR" };

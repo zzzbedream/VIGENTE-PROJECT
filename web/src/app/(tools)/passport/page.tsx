@@ -244,10 +244,7 @@ export default function PassportPage() {
   }
 
   return (
-    <main
-      style={{ fontFamily: "var(--font-readex-pro), system-ui, sans-serif" }}
-      className="min-h-screen bg-[#050505] text-white antialiased px-6 md:px-12 py-16"
-    >
+    <main className="min-h-screen bg-[#050505] text-white antialiased px-6 md:px-12 py-16">
       <div className="max-w-3xl mx-auto">
         <Link href="/" className="inline-flex mb-8" aria-label="Vigente Protocol — inicio">
           <VigenteWordmark />

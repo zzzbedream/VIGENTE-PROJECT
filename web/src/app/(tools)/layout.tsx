@@ -1,23 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Readex_Pro } from "next/font/google";
 import "./globals.css";
 import { WalletKitProvider } from "@/contexts/WalletKitContext";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-const readexPro = Readex_Pro({
-  variable: "--font-readex-pro",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-});
+import { bricolage } from "@/fonts";
 
 export const viewport: Viewport = {
   themeColor: "#050505",
@@ -45,10 +29,8 @@ export default function ToolsLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} ${readexPro.variable} antialiased`}
-      >
+    <html lang="en" className={bricolage.variable}>
+      <body className="antialiased">
         <WalletKitProvider>
           {children}
         </WalletKitProvider>
