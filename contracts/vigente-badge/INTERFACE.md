@@ -1,8 +1,8 @@
 # Vigente Credit Oracle — Interface v1
 
-> Canonical reference for integrating with the `vigente-badge` contract.
-> Any Soroban contract or off-chain client can read borrower credit state
-> through this interface — no permission, no token, no registration.
+How to read a borrower's score and defaults from the `vigente-badge` contract. Any Soroban contract
+or off-chain client can do it: no permission, no token, no registration. It runs on Stellar testnet
+only.
 
 | | |
 |---|---|
@@ -10,16 +10,16 @@
 | **Deployed WASM sha256** | `60fe64dc480893e28a54d35d544bc0344666e5e9f7cda6851f38ec6cc6d66c80` |
 | **Network** | Stellar Testnet (`Test SDF Network ; September 2015`) |
 | **Explorer** | [stellar.expert/explorer/testnet/contract/CDLLO7QE…](https://stellar.expert/explorer/testnet/contract/CDLLO7QEPX2FGOF4VVEV7ISD7PL6FGEBO4N7XMGSIPVULOW43DZRHWVD) |
-| **Interface version** | v1 — see [Versioning policy](#versioning-policy) |
-| **Reference consumer** | [`contracts/reference-vault/src/lib.rs`](../../archive/reference-vault/src/lib.rs) (in production use, with integration tests) |
+| **Interface version** | v1 — see [Versioning policy](#6-versioning-policy) |
+| **Who reads it today** | our own [`margin-controller`](../margin-controller/), on testnet |
+| **Smallest example** | [`examples/integration-snippet`](../../examples/integration-snippet/), with tests |
 
 ---
 
 ## 1. Consumer Interface (stable, public, read-only)
 
-These six functions are the contract's public read surface. They require no
-authorization, cost only read fees, and their signatures will not change
-within v1.
+These seven functions are the ones to build on. They require no authorization, cost nothing when
+simulated, and their signatures will not change within v1.
 
 ### `is_defaulted(borrower: Address) -> bool`
 
@@ -42,6 +42,9 @@ Returns the borrower's credit score in `[0, 1000]`, or `None` when:
 
 A `None` is **not** an error — treat it as "no usable credit signal".
 
+Our server calculates the score from the public Stellar history of the account. It does not read
+repayments yet.
+
 ### `get_badge(borrower: Address) -> Option<CreditBadge>`
 
 Full badge details when active and valid (same `None` semantics as
@@ -59,8 +62,8 @@ pub struct CreditBadge {
 
 ### `get_default(borrower: Address) -> Option<DefaultBadge>`
 
-The immutable default record, if one exists. Default records survive badge
-expiry and cannot be deleted — this is the long-memory half of the oracle.
+The default record, if one exists. It survives the expiry of the badge, and the contract has no
+function to delete it.
 
 ```rust
 pub struct DefaultBadge {
@@ -73,21 +76,20 @@ pub struct DefaultBadge {
 
 ### `get_oracle_keys() -> Vec<BytesN<32>>` · `get_oracle_threshold() -> u32`
 
-The current threshold ACL: the n ed25519 oracle public keys and the k
-required co-signatures. Lets an integrator audit who attests to scores
-before trusting them. Current deployment: **n = 5, k = 3**.
+The public keys that can sign a score, and how many of them must sign. Today: **3 of 5**, all of them
+ours. Read them before you trust a score.
 
 ### `get_min_wallet_age() -> u32`
 
-The anti-Sybil wallet age floor (days) enforced at mint. Production posture
-is 30; may be temporarily lowered on testnet for demos.
+The minimum age of an account, in days, to receive a badge. It is a control against throwaway
+accounts. On testnet it is **0 today**, so that a new account can try the system; the intended value
+is 30.
 
 ---
 
 ## 2. How to consume cross-contract (Rust / Soroban)
 
-The pattern used by `reference-vault` in production — declare a client trait
-for just the functions you need:
+Declare a client trait with only the functions you need. Our controller reads the badge the same way:
 
 ```rust
 use soroban_sdk::{contractclient, Address, Env};
@@ -107,9 +109,10 @@ let score = badge.get_score(&borrower).unwrap_or(0);
 // Apply your own policy on top of the score — tiering, limits, rates.
 ```
 
-This is exercised end-to-end by the `reference-vault` integration tests
-(`cargo test --package reference-vault`), including the slash cascade —
-those tests are the living proof that the cross-contract path works.
+A complete contract that does this, with its tests, is in
+[`examples/integration-snippet`](../../examples/integration-snippet/). The tests of
+[`margin-controller`](../margin-controller/) cover the rest: limits by score, and a liquidation that
+records a default.
 
 ## 3. How to consume off-chain (TypeScript)
 
@@ -142,7 +145,7 @@ For completeness — integrators do not call these:
 |---|---|---|
 | `mint(borrower, score, expiration, account_age_days, nonce, signatures)` | anyone paying gas, but requires k-of-n oracle signatures over the canonical 92-byte message | Issue a badge. Signatures come from the threshold oracle set — a relayer cannot forge them |
 | `slash(caller, borrower, reason)` | authorized vaults only (`add_vault` ACL) | Burn a badge + write the immutable default record |
-| `initialize`, `set_oracle_keys`, `set_min_wallet_age`, `add_vault`, `remove_vault`, `pause`, `unpause` | admin only | Configuration & circuit breaker |
+| `initialize`, `set_oracle_keys`, `set_min_wallet_age`, `add_vault`, `remove_vault`, `pause`, `unpause` | admin only, effective at once in the deployed version | Configuration & circuit breaker |
 
 The canonical mint message every oracle signs:
 `borrower.to_xdr() || score_be(4) || expiration_be(8) || account_age_days_be(4) || nonce(32)` = 92 bytes.
@@ -155,28 +158,29 @@ The canonical mint message every oracle signs:
 | `("slash", borrower)` | `(score, timestamp, reason, caller)` | default recorded |
 | `("pause",)` / `("unpause",)` | timestamp | circuit breaker |
 
-Indexers can reconstruct the full credit history of any address from these.
+Indexers can rebuild every badge and default of an address from these. Loans and repayments are
+events of the controller.
 
 ## 6. Versioning policy
 
-- **v1 (current):** the six consumer functions in §1 keep their exact
+- **v1 (current):** the seven consumer functions in §1 keep their exact
   signatures and `Option`/`bool` semantics. Additive changes (new read
   functions, new event types) do not bump the version.
 - A signature or semantics change to any §1 function requires a **v2**
   deployment at a new contract ID, with v1 left running until announced
   end-of-life. Breaking silently is not an option we reserve.
 
-## 7. Trust model in one paragraph
+## 7. What you trust when you read a score
 
-Scores are attested by a k-of-n ed25519 threshold oracle set (currently
-3-of-5) whose public keys are on-chain (`get_oracle_keys`). A minted badge
-proves that at least k independent oracles co-signed the exact
-borrower/score/age/expiry tuple — no single party, including the contract
-admin, can fabricate a score. Defaults are recorded by authorized vaults
-and are immutable. Read access is permissionless by design: that is the
-point of a credit primitive.
+A badge proves that at least three of the five published keys signed that exact account, score, age
+and expiry. **Today the five keys are ours, and the admin of the deployed contract can replace them
+at once**, so trusting a score means trusting our team. That is finding M-07 in the
+[register](../../audit/12_FINDINGS_CLOSED.md), and independent signers are on the list of
+[what is missing](../../docs/STATUS.md).
+
+Defaults can be recorded only by contracts the admin has authorized. Reading is open to anyone.
 
 ---
 
-*Questions / integration support: zzzbedream@gmail.com — or open an issue
-on the repo.*
+Questions, or help to integrate: lucas.cifuentes@vigenteprotocol.tech, or
+[open an issue](https://github.com/zzzbedream/VIGENTE-PROJECT/issues).

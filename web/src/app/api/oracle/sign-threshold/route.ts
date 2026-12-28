@@ -15,8 +15,8 @@
  *
  * Security note: this endpoint MUST not exist in mainnet form. The threshold
  * oracle nodes are intended to run as independent processes; here they are
- * co-located for sprint demonstration. The SCF resubmission documents this
- * trade-off explicitly under docs/THREAT_MODEL.md (post-B').
+ * co-located for sprint demonstration. docs/THREAT_MODEL.md documents this
+ * trade-off explicitly (post-B').
  */
 
 import { NextResponse } from "next/server";

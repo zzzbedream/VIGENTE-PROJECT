@@ -66,10 +66,9 @@
 >   not be valued until a fallback route is applied. That is H-03's "fails closed" behaviour,
 >   observed live.
 
-Follow-up to [`10_SECURITY_REVIEW_REPORT.md`](10_SECURITY_REVIEW_REPORT.md). One of the six
-SCF #45 rejection points was that our own review left open findings on the pool. This
-records which of them are now closed, with the commit, the tests and the transaction that
-prove it — and which are still open, with the reason.
+Follow-up to [`10_SECURITY_REVIEW_REPORT.md`](10_SECURITY_REVIEW_REPORT.md). It records which
+of the findings in our own review are now closed, with the commit, the tests and the
+transaction that prove it — and which are still open, with the reason.
 
 **This is still an internal review.** No independent audit of these contracts has been
 performed. See §0 of the review report.

@@ -1,7 +1,7 @@
 # 10 — Security review report: isolated Blend pool and SEP-40 oracle aggregator
 
 **Report date:** 2026-09-02 · **Network:** Stellar testnet · **On-chain reads in this report:** ledger 4457563–4457670, 2026-09-02 01:10 UTC
-**Requested by:** SCF #45 panel — *"Provide the full audit report (not just references) for the isolated Blend pool and the SEP-40 aggregator, and confirm that the audit was independent and not an internal review."*
+**Purpose:** the full report for the isolated Blend pool and the SEP-40 aggregator, stating who did the review and what it covered.
 
 ---
 
@@ -11,7 +11,7 @@
 
 - The review was performed by the founder, who is also the author of the code, between 2026-07-11 and 2026-07-26, with AI assistance (Claude Code), as disclosed in [`../docs/AI_DISCLOSURE.md`](../docs/AI_DISCLOSURE.md) §8. The findings register in §3 is what that review produced, reconstructed from the commit history because the working notes were never in the public tree.
 - No external audit firm, no external individual reviewer, and no Soroban Audit Bank engagement has reviewed `oracle-aggregator`, `margin-controller` or `vigente-badge`. Nobody outside the team has signed off on this code.
-- The SCF #45 submission says *"Full security audit conducted with findings remediated; the audit process and its corrections are documented publicly."* The first clause overstated what happened. The accurate description is **"internal security review, with findings remediated and documented"**. We are correcting that wording in the submission and in this repository (§8).
+- An earlier text of ours said *"Full security audit conducted with findings remediated; the audit process and its corrections are documented publicly."* The first clause overstated what happened. The accurate description is **"internal security review, with findings remediated and documented"** (§8).
 - The parts of the stack that **have** been reviewed by third parties are the ones we did not write: Blend V2 core contracts (Certora security assessment, April 2025; Certora formal verification, June 2025; Code4rena audit, February–March 2025 — reports in [blend-contracts-v2/audits](https://github.com/blend-capital/blend-contracts-v2/tree/main/audits)) and Reflector (Code4rena, October 2025). Blend's audits cover the pool factory, pool, backstop and emitter. They do **not** cover Comet, the AMM whose LP token is the Blend backstop asset, and we found no published audit of Comet.
 - **Path to an independent audit.** The Soroban Audit Bank funds audits for SCF-funded projects that are close to mainnet-ready, with a 5% co-payment refunded if all critical, high and medium findings are remediated within 20 business days, and the final report published by the firm ([official rules](https://stellar.gitbook.io/scf-handbook/supporting-programs/audit-bank/official-rules)). Our position, unchanged from the README, is now a formal release gate: **no mainnet deployment and no real user funds before an independent audit report is published** ([`../docs/qms/RELEASE_QUALITY_GATES.md`](../docs/qms/RELEASE_QUALITY_GATES.md), Gate 7). The threat model, this report and the post-mortem in [`11_POSTMORTEM.md`](11_POSTMORTEM.md) are the intake material for that audit.
 
@@ -31,7 +31,7 @@ Everything below should be read with that framing: it is the complete record of 
 | Comet BLND:USDC LP (backstop token) | `CA5UTUUPHYL5K22UBRUVC37EARZUGYOSGK3IKIXG2JLCC5ZZLI4BDWDM` | `8abc2891…1a36` (verified, `CometDEX/comet-contracts-v1` `ef4cbfad`) — **identical to the mainnet Comet contract exploited on 2026-08-25** | CometDEX | dependency review |
 | Reflector, testnet *External CEXs & DEXs* feed | `CCYOZJCOPG34LLQQ7N24YXBM7LL62R7ONMZ3G6WZAAYPB5OYKOMJRN63` | `8ecd1857…d11c` (verified, `reflector-contract` `42f3116b`) | Reflector | dependency review |
 
-**Out of scope:** the Next.js app, the off-chain scoring engine and signer set (covered as a trust boundary in [`../docs/THREAT_MODEL.md`](../docs/THREAT_MODEL.md) and [`../docs/ARCHITECTURE.md`](../docs/ARCHITECTURE.md) §1.2), and everything under `archive/`.
+**Out of scope:** the Next.js app, the off-chain scoring engine and signer set (covered as a trust boundary in [`../docs/THREAT_MODEL.md`](../docs/THREAT_MODEL.md) and [`../docs/ARCHITECTURE.md`](../docs/ARCHITECTURE.md), "What is trusted"), and everything under `archive/`.
 
 Feed identity matters and was verified: the aggregator routes XLM and USDC to Reflector's **External CEXs & DEXs** testnet contract, per the [Stellar oracle providers page](https://developers.stellar.org/docs/data/oracles/oracle-providers). It does **not** route to Reflector's Stellar-DEX feed (`CAVLP5DH…` on testnet), which is the feed class that was manipulated in the YieldBlox incident (see `11_POSTMORTEM.md` §1).
 
@@ -77,7 +77,7 @@ Identifiers from the July working notes are kept where they appear in commit mes
 | M-03 | Medium | `margin-controller` | `liquidate` seizes **all** of the borrower's collateral, and seized collateral has no extraction path (`Seized`, `PendingSettlement` only have getters). Funds are immobilised, not stealable. | Tranche 1.1 (proportional liquidation + settlement path with a contract-restricted destination). Known and published in the README. |
 | M-04 | Medium | `margin-controller` | Only per-asset caps exist; a single user can absorb an asset's entire cap. | Tranche 1.2 (per-user exposure cap derived from issuer redemption capacity). |
 | M-05 | Medium | Build | Build is not reproducible: no `rust-toolchain.toml`; local builds give `7215e1d6…` (`wasm32v1-none`) and `f7076f83…` (`wasm32-unknown-unknown`) against `6e7d3a3d…` on the ledger (found 2026-08-22). Blend V2 pins `channel = "1.81"`. | Pin the toolchain and CLI version before the next deploy; CI job that builds and compares the hash with the ledger. The two deployed controller instances are byte-identical to each other (verified by fetching both). |
-| M-07 | Medium | Governance | Single-key admin everywhere: pool, aggregator and controller admin `GDGMMHYO…`; badge admin `GBV676BN…`. The badge admin can replace the signer set with `set_oracle_keys` and then mint any score. Damage is bounded — every tier LTV ≤ 8500 bps < XLM `c_factor` 9000, per-asset caps, 48 h ladder timelock, immutable floor — but the score is a trusted input, as [`../docs/ARCHITECTURE.md`](../docs/ARCHITECTURE.md) §1.2 states. | 2-of-3 multisig on all admin accounts before mainnet (Tranche 3.1); signer hosts separated (Tranche 2). |
+| M-07 | Medium | Governance | Single-key admin everywhere: pool, aggregator and controller admin `GDGMMHYO…`; badge admin `GBV676BN…`. The badge admin can replace the signer set with `set_oracle_keys` and then mint any score. Damage is bounded — every tier LTV ≤ 8500 bps < XLM `c_factor` 9000, per-asset caps, 48 h ladder timelock, immutable floor — but the score is a trusted input, as [`../docs/ARCHITECTURE.md`](../docs/ARCHITECTURE.md), "What is trusted", states. | 2-of-3 multisig on all admin accounts before mainnet (Tranche 3.1); signer hosts separated (Tranche 2). |
 | L-01 | Low | `oracle-aggregator` | Guard parameters were set by judgement: XLM `max_deviation_bps` 2000, USDC 500, `max_age` 900 s for both. The RWA calibration in [`09_RAMP_CONNECTIVITY.md`](09_RAMP_CONNECTIVITY.md) §3 (inter-provider dispersion ≤ 47 bps) suggests 2000 bps is far too loose for a bond token. | Calibrate per asset for the mainnet aggregator (Tranche 2.1); the deviation redesign in H-03 supersedes the raw number. |
 | L-02 | Low | `oracle-aggregator` | `lastprice` writes persistent storage on the read path, so every pool read pays for a write. Not a safety issue; it does make the `LastGood` TTL problem in M-01 recur on every idle period. | Folded into the H-03 redesign. |
 | I-01 | Info | Pool configuration | `bstop_rate` 10 %, `max_positions` 4, `min_collateral` 1 × 10¹⁴ (= 1.00 in the oracle's 14-decimal units). Reviewed in §4; no change needed for the testnet pilot. | — |
@@ -198,8 +198,8 @@ In order of where we would want a fresh pair of eyes first:
 
 | Where | Claim | Correction |
 |---|---|---|
-| SCF #45 submission, *Traction — Engineering evidence* | "Full security audit conducted with findings remediated" | "Internal security review with findings remediated; no independent audit yet; full report at `audit/10_SECURITY_REVIEW_REPORT.md`" |
-| SCF #45 submission, *Team* | "a full security audit with findings remediated and published" | same correction |
+| Earlier text, *Engineering evidence* | "Full security audit conducted with findings remediated" | "Internal security review with findings remediated; no independent audit yet; full report at `audit/10_SECURITY_REVIEW_REPORT.md`" |
+| Earlier text, *Team* | "a full security audit with findings remediated and published" | same correction |
 | `README.md`, *What does not exist yet* | (absent) | Added: "An independent audit." with a link to this report |
 | Landing page, *"pool: composes on blend (audited)"* | refers to Blend's third-party audits | accurate as written; it does not claim our contracts were audited. Left unchanged. |
 

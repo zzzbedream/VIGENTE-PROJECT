@@ -1137,8 +1137,6 @@ fn test_fuzz_max_borrow_matches_formula_and_never_exceeds() {
 // Los tests de arriba prueban casos puntuales. Estos recorren estados
 // aleatorios y afirman que los invariantes se sostienen SIEMPRE — la
 // diferencia entre "probamos que funciona" y "probamos que no puede fallar".
-// Responden a la objeción del panel: deliverables are missing a validation
-// section.
 // =============================================================================
 
 /// **I1 — `paused = true` ⇒ withdraw, repay y liquidate siguen ejecutables.**

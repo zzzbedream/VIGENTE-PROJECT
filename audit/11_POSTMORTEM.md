@@ -1,7 +1,7 @@
 # 11 — Post-mortem: the 2026 Blend pool incidents, the critical findings of our own review, and what changes
 
 **Date:** 2026-09-02 · **Written by:** the Vigente team · **Status:** open items tracked in §7 and in [`../docs/qms/INCIDENT_LOG.md`](../docs/qms/INCIDENT_LOG.md)
-**Requested by:** SCF #45 panel — *"Publish a written post-mortem of the previous Blend pool incident and of the critical issues in your own audit, and describe the specific process changes that prevent a recurrence in the isolated pool."*
+**Purpose:** what happened in the Blend pool incidents, what our own review found, and the process changes that prevent a recurrence in our isolated pool.
 
 Two Blend-related incidents happened on mainnet in 2026. Neither touched our pool, our contracts or any user funds — we have no users and no mainnet deployment. Both bear directly on what we are building: one broke a pool through its **oracle**, the other broke Blend's **backstop token**. Our isolated pool has exactly those two dependencies. This document treats both incidents as if they had been ours, then does the same for the critical findings of our own review.
 
@@ -89,14 +89,13 @@ For us, concretely:
 |---|---|---|
 | Testnet backstop | 22,980 LP shares of Comet `CA5UTUUP…`, wasm `8abc2891…` — **byte-identical to the exploited mainnet contract** (both verified against `CometDEX/comet-contracts-v1` commit `ef4cbfad`). 17-day withdrawal queue. | No value at risk (testnet tokens donated by Blend's team). Not worth withdrawing; it keeps the evidence pool active. If the testnet Comet pool is exploited by someone practising, our pool's status can drop to on-ice and borrowing stops — deposits, repayments and withdrawals continue by Blend's design. |
 | Mainnet plan, Tranche 3.1 | Written as "contracts deployed to Stellar mainnet … through Blend's pool factory", which on V2 requires a backstop funded in Comet LP. | **Blocked as written.** Funding a V2 backstop on mainnet today means buying a token whose contract has a known critical bug and whose issuer protocol says not to. We will not do it. |
-| Our contracts | The aggregator is pool-agnostic (SEP-40). The controller depends on Blend's `submit` interface (`Request{address, amount, request_type}`, `Positions`). | Everything in Tranches 1 and 2 stays valid on testnet. The mainnet target (V2 with a remediated backstop path, V3, or another pool primitive) is a decision, recorded as P-03 below, to be taken when Script3 publishes the remediation plan. We will state it to the panel rather than quietly assume V2. |
+| Our contracts | The aggregator is pool-agnostic (SEP-40). The controller depends on Blend's `submit` interface (`Request{address, amount, request_type}`, `Positions`). | Everything in Tranches 1 and 2 stays valid on testnet. The mainnet target (V2 with a remediated backstop path, V3, or another pool primitive) is a decision, recorded as P-03 below, to be taken when Script3 publishes the remediation plan. We will state it openly rather than quietly assume V2. |
 
 ### 2.4 Timeline of our own response
 
 | Date | Action |
 |---|---|
 | 2026-08-26/27 | Team reads Script3's report; confirms no Vigente mainnet exposure. |
-| 2026-09-01 | SCF panel asks for the audit report and this post-mortem. |
 | 2026-09-02 | Hash comparison confirms the testnet backstop token is the exploited code; Comet bug-class check on our contracts (§3); this document and the review report written; incidents registered in the QMS log. |
 
 ---
@@ -177,11 +176,9 @@ Complete register, with severities and evidence, is §3 of [`10_SECURITY_REVIEW_
 | 2026-07-18 | C-01 detected; key rotated; hook and CI added (committed 07-26) |
 | 2026-08-03/04 | P-01: threshold error, corrected by Blend |
 | 2026-08-08 | Own pool activated; full credit cycle and custody test on-chain |
-| 2026-08-16 | SCF #45 submission |
 | 2026-08-22 | Build reproducibility gap (M-05) found and documented |
 | 2026-08-25 | Incident B — Comet BLND:USDC LP |
 | ≈ 2026-08-29 | H-04: badge instance TTL expires (unnoticed) |
-| 2026-09-01 | SCF panel requests audit report and post-mortem |
 | 2026-09-02 | This document; H-03, H-04, M-01, M-02 disclosed; incidents registered |
 
 ---
@@ -197,7 +194,7 @@ Each change names what it prevents, its status, and the artefact a reviewer can 
 | **P-03** | **Dependency inventory with blast radius, and a written impact assessment within 72 h of any upstream incident.** Every third-party contract the pool depends on is listed with its wasm hash, upgradeability, admin, audit status and what breaks if it fails. The Blend V2 backstop decision (do not fund a mainnet V2 backstop while the Comet LP is compromised; choose the mainnet target when Script3 publishes the remediation path) is recorded as a decision, not an assumption. | Incident B surprising us; silently planning mainnet on a compromised backstop | **In place** (this document is the first assessment; inventory in review report §1) · decision record scheduled for Tranche 3.1 kick-off | Review report §1; this §2.3; Gate 2 in [`../docs/qms/RELEASE_QUALITY_GATES.md`](../docs/qms/RELEASE_QUALITY_GATES.md) |
 | **P-04** | **Oracle and collateral listing policy.** (a) No collateral whose price derives from a thin DEX order book; RWA feeds must be NAV/redemption-based or multi-source, and the provider's methodology must be documented before listing. (b) Per-asset deviation band calibrated from measured dispersion and time-scaled; reference from upstream TWAP/median, not our last served price; a defined degraded mode instead of an indefinite panic. (c) Caps: reserve `supply_cap`, controller per-asset cap and per-user cap (T1.2) derived from issuer redemption capacity, never chosen abstractly. (d) Only SAC-backed assets. (e) For every function that takes two assets or two records: a test with equal inputs. | Incident A class; H-03; Comet class | (a)(c)(d)(e) **adopted now** as checklist items · (b) **scheduled**: mainnet aggregator, Tranche 2.1, before any RWA reserve is queued | Gates 2 and 6 in `RELEASE_QUALITY_GATES.md`; review report H-03/L-01; [`09_RAMP_CONNECTIVITY.md`](09_RAMP_CONNECTIVITY.md) §3 (measured dispersion) |
 | **P-05** | **Independent audit is a hard release gate.** "Independent" means a firm or reviewer who did not write the code, engaged in writing, with a published report; AI-assisted self-review does not qualify. Audit Bank request is filed when Tranche 2 closes (the "nearly mainnet-ready" criterion); critical/high/medium findings remediated within the 20-business-day window; no mainnet contract holds user funds before the report is public. | Overstating review status; shipping unreviewed code to mainnet | **In place** as a gate; request **scheduled** at the end of Tranche 2 | Gate 7 in `RELEASE_QUALITY_GATES.md`; review report §0 |
-| **P-06** | **Claims discipline.** No public claim ships without an on-chain read with its command cited, code with file:line, or command output; the word "audit" is reserved for P-05's definition. The SCF #45 submission wording is corrected. | The "full security audit" wording | **In place** (rule since 2026-08-16); correction **this week** | [`../docs/AI_DISCLOSURE.md`](../docs/AI_DISCLOSURE.md) §8; review report §8; README "What does not exist yet" |
+| **P-06** | **Claims discipline.** No public claim ships without an on-chain read with its command cited, code with file:line, or command output; the word "audit" is reserved for P-05's definition. The earlier wording is corrected. | The "full security audit" wording | **In place** (rule since 2026-08-16); correction **this week** | [`../docs/AI_DISCLOSURE.md`](../docs/AI_DISCLOSURE.md) §8; review report §8; README "What does not exist yet" |
 | **P-07** | **Incident log is used.** Every security-relevant event — ours or an upstream's that touches a dependency — gets an entry with severity, root cause, fix link and closure. | A log that said "no incidents" while four had happened | **In place**: INC-2026-01…04 registered today | [`../docs/qms/INCIDENT_LOG.md`](../docs/qms/INCIDENT_LOG.md) |
 | **P-08** | **TTL keeper and runbook.** Weekly `ExtendFootprintTTL` on every contract instance and hot key; alert when any instance has < 21 days left; next builds extend instance TTL on every write. | H-04, M-01 | Restore + extend **this week** · keeper **scheduled** with the alerting stack, Tranche 2.4 | Review report H-04/M-01; runbook below |
 | **P-09** | **Incident runbook and monitoring.** Who can do what, in order: (1) controller `pause` — stops new deposits and borrows, never exits; (2) pool `set_status` to admin-on-ice or frozen — stops borrowing/supplying on the Blend side, withdrawals and repayments continue; (3) aggregator `queue_set_route` if the price source is the problem — 48 h, announced; (4) badge `pause` only with M-02 in mind. Alerting on the contracts' events (12 in the controller, 8 in the badge) plus price-deviation and TTL alerts. | An hour of unnoticed exploitation (Incident B); nobody knowing which lever to pull | Runbook **in place** (below) · alerting **scheduled**, Tranche 2.4 | This section; Tranche 2.4 deliverable |
@@ -230,7 +227,7 @@ Archival error on any call ("entry archived" / restore required)
 | # | Action | By |
 |---|---|---|
 | 1 | Restore and extend the `vigente-badge` instance; extend the pool, aggregator and both controller instances (H-04, M-01). Re-run the README verification commands afterwards. | 2026-09-05 |
-| 2 | Correct the submission wording ("internal security review", not "full security audit") and send the panel this document and the review report. | 2026-09-03 |
+| 2 | Correct the earlier wording wherever it appears: "internal security review", not "full security audit". | 2026-09-03 |
 | 3 | Register INC-2026-01…04 (done in this commit); keep them open until closed with a date. | done |
 | 4 | Record the Blend V2 mainnet decision as a dated decision note when Script3 publishes its remediation plan; until then Tranche 3.1 is explicitly conditional. | when published |
 | 5 | Pin the toolchain (P-10) and add the `collateral_asset != borrow_asset` guard and `try_slash` (M-02) to the Tranche 1.1 redeploy scope. | Tranche 1.1 |

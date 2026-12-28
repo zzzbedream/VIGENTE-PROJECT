@@ -1,9 +1,8 @@
 # Open testnet — sprint plan and acceptance criteria
 
-**Status, 28 December 2026:** the 15 December start depended on funding that was not approved.
-The part of the plan that needs no funding is done, and its proof is in the
-[changelog](#changelog) below. Weeks 1 to 4 will be dated here before they start. Testnet only,
-no real funds.
+**Status, 28 December 2026:** the first part of the plan is done, and its proof is in the
+[changelog](#changelog) below. The start moved from 15 December; weeks 1 to 4 will be dated here
+before they start. Testnet only, no real funds.
 
 **Goal:** a developer outside our team goes from an empty testnet account to a repaid loan — and a
 higher limit — using only a public guide. Today nobody can do that, our team included.
@@ -45,8 +44,8 @@ this sprint gives them something to test.
 | new loans | can be opened again; one ran on 28 December | changelog #1 |
 | onboarding | a new account gets a badge at the entry tier (60 % LTV). It has no way to get test CETES on its own yet | `get_min_wallet_age` on the badge; the mint in changelog #1 |
 | scoring | the server computes the score and the account age; what the client sends is ignored | commit `5620466`; the mint in changelog #1 |
-| reputation loop | repaying a loan does not change the score yet | README, "What does not exist yet" |
-| integration | no SDK, example or guide; deposit, borrow and repay are contract calls | README |
+| reputation loop | repaying a loan does not change the score yet | [status](STATUS.md) |
+| integration | a guide to the contract and an example that reads the score. No SDK: deposit, borrow and repay are contract calls | [controller guide](../contracts/margin-controller/README.md) |
 
 ## What the sprint adds
 
@@ -139,7 +138,7 @@ Each step has its work, a condition anyone can check, and the proof that goes in
 
 | when | work | done when | proof |
 |---|---|---|---|
-| before the sprint · 14 to 28 Dec, unfunded · **done** | apply the price route for CETES and diagnose XLM; authorize the current controller on the badge; lower the badge's minimum account age on testnet; extend TTLs; server-side score and account age for test badges | `lastprice` for CETES through the pool's oracle returns a fresh price; a new account gets an entry-tier badge; a score sent by the client is ignored; the controller can record a default | changelog #1: every hash, the two read commands below and the commit |
+| before the sprint · 14 to 28 Dec · **done** | apply the price route for CETES and diagnose XLM; authorize the current controller on the badge; lower the badge's minimum account age on testnet; extend TTLs; server-side score and account age for test badges | `lastprice` for CETES through the pool's oracle returns a fresh price; a new account gets an entry-tier badge; a score sent by the client is ignored; the controller can record a default | changelog #1: every hash, the two read commands below and the commit |
 | week 1 · to be dated | test-CETES drip; SDK reads, deposit and borrow | an account created that day gets an entry-tier badge and test CETES, and borrows through the SDK | changelog #2: that account's hashes and the commit |
 | week 2 · to be dated | SDK repay and withdraw; the score service counts completed repayments; one-command example; CI run on testnet | one command goes from a new keypair to a repaid loan and a higher limit | changelog #3: the public CI log, with the badge score and the limit before and after |
 | week 3 · to be dated | integration guide; "Try it on testnet" page; price monitor in public CI; the outside developer is named and starts | the page and the guide are public, and the monitor has opened an issue in a drill | changelog #4: the page URL, the guide and the drill issue |
@@ -179,7 +178,7 @@ stellar contract invoke --id $BADGE --network testnet --source-account <YOUR_ACC
   --send=no -- get_min_wallet_age
 ```
 
-Addresses of every live contract: the table at the top of the [README](../README.md).
+Addresses of every live contract: [deployments](DEPLOYMENTS.md).
 
 ## Changelog
 
@@ -188,7 +187,7 @@ them, and what was left undone.
 
 ### #1 · 28 December 2026 — the part before the sprint
 
-Done on 14 and 28 December, without funding.
+Done on 14 and 28 December.
 
 | what | proof |
 |---|---|
