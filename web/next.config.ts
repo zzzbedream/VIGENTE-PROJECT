@@ -16,7 +16,7 @@ import type { NextConfig } from "next";
  */
 
 const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://vigente-hackathon-final.vercel.app"
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://vigenteprotocol.tech"
 ).replace(/\/$/, "");
 
 const STELLAR_RPC_HOSTS = [
@@ -83,6 +83,15 @@ const nextConfig: NextConfig = {
   ...(isCI ? {} : { experimental: { cpus: 4, turbopackMemoryLimit: 1_610_612_736 } }),
   async headers() {
     return [{ source: "/(.*)", headers: securityHeaders }];
+  },
+  // La portada abre en espanol; el idioma se cambia arriba en la pagina.
+  // Temporales a proposito: un 308 queda guardado en el navegador para siempre.
+  async redirects() {
+    return ["/", "/landing"].map((source) => ({
+      source,
+      destination: "/es",
+      permanent: false,
+    }));
   },
 };
 

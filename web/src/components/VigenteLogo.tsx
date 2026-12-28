@@ -1,59 +1,27 @@
 /**
- * Vigente Protocol — logo mark (shield + verified check).
+ * El simbolo de Vigente: dos piezas y una ventana, sobre una grilla de 16.
  *
- * Sober, institutional. Indigo/violet shield with a gold verification check —
- * the corporate palette toned down for a B2B audience (no neon). Used in the
- * landing nav and the app headers.
+ * Usa `currentColor`, asi que toma el color del texto en claro y en oscuro.
  */
 
-export function VigenteLogo({ className = "h-7 w-7" }: { className?: string }) {
+export function VigenteLogo({ className }: { className?: string }) {
   return (
-    <svg
-      viewBox="0 0 32 32"
-      fill="none"
-      className={className}
-      aria-hidden="true"
-      role="img"
-    >
+    <svg viewBox="0 0 16 16" fill="currentColor" className={className} aria-hidden="true">
       <path
-        d="M16 3 L27 7 V15.2 C27 22 22.2 27 16 29 C9.8 27 5 22 5 15.2 V7 Z"
-        stroke="url(#vigente-shield)"
-        strokeWidth="1.6"
-        strokeLinejoin="round"
-        fill="rgba(129,140,248,0.07)"
+        fillRule="evenodd"
+        d="M2 4 L3 2 L5 3 L10 3 L14 6 L14 9 L2 9 Z M8 5 L11 5 L10 7 L8 7 Z"
       />
-      <path
-        d="M11 16.2 l3.3 3.4 L21.6 12"
-        stroke="#fbbf24"
-        strokeWidth="2.3"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <defs>
-        <linearGradient
-          id="vigente-shield"
-          x1="5"
-          y1="3"
-          x2="27"
-          y2="29"
-          gradientUnits="userSpaceOnUse"
-        >
-          <stop stopColor="#818cf8" />
-          <stop offset="1" stopColor="#a78bfa" />
-        </linearGradient>
-      </defs>
+      <path d="M2 12 L13 12 Q15 12 15 14 L2 14 Z" />
     </svg>
   );
 }
 
-/** Logo mark + wordmark, for nav/header use. */
+/** Simbolo y nombre, para la cabecera de las herramientas. */
 export function VigenteWordmark({ className = "" }: { className?: string }) {
   return (
-    <span className={`flex items-center gap-2.5 ${className}`}>
+    <span className={`flex items-center gap-2.5 text-slate-100 ${className}`}>
       <VigenteLogo className="h-7 w-7" />
-      <span className="text-[15px] font-semibold tracking-tight text-slate-100">
-        Vigente <span className="text-slate-400 font-normal">Protocol</span>
-      </span>
+      <span className="text-[15px] font-semibold tracking-tight">Vigente</span>
     </span>
   );
 }

@@ -1,0 +1,14 @@
+/* Los estilos de la portada, un archivo por bloque. El orden importa: responsive va al final. */
+@import "./styles/tokens.css";
+@import "./styles/base.css";
+@import "./styles/header.css";
+@import "./styles/solid.css";
+@import "./styles/hero.css";
+@import "./styles/when.css";
+@import "./styles/moments.css";
+@import "./styles/limit.css";
+@import "./styles/evidence.css";
+@import "./styles/pilot.css";
+@import "./styles/contact.css";
+@import "./styles/footer.css";
+@import "./styles/responsive.css";

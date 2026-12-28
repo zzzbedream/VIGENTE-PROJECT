@@ -1,0 +1,47 @@
+/* 1 · Portada */
+
+.hero {
+  overflow-x: clip;
+  padding-block: clamp(40px, 4vw, 56px) clamp(48px, 5vw, 72px);
+}
+
+.hero .split {
+  align-items: center;
+  gap: 24px;
+}
+
+.hero .solid {
+  width: 136%;
+}
+
+.status {
+  color: var(--status);
+  font-size: var(--t-label);
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+.hero h1 {
+  margin-block: 16px 20px;
+}
+
+.lead {
+  max-width: 34em;
+  font-size: var(--t-lead);
+  line-height: 1.42;
+}
+
+.audience {
+  max-width: 62ch;
+  margin-top: 16px;
+  color: var(--soft);
+  font-size: var(--t-label);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 28px;
+  margin-top: 28px;
+}

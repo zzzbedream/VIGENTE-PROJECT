@@ -1,0 +1,89 @@
+/* Cabecera */
+
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+
+.top .wrap {
+  display: flex;
+  align-items: center;
+  height: var(--head);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  margin-right: auto;
+  font-size: var(--t-lead);
+  font-weight: 640;
+  letter-spacing: -0.015em;
+  text-decoration: none;
+}
+
+.brand svg {
+  width: 28px;
+  height: 28px;
+}
+
+.langs {
+  display: flex;
+}
+
+.langs a {
+  display: grid;
+  place-items: center;
+  min-width: 48px;
+  min-height: 48px;
+  font-size: var(--t-label);
+  font-weight: 560;
+  color: var(--soft);
+  text-decoration: none;
+}
+
+.langs a:hover {
+  color: var(--ink);
+}
+
+.langs a[aria-current] {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+.theme {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-right: 16px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--soft);
+  cursor: pointer;
+}
+
+.theme:hover {
+  color: var(--ink);
+}
+
+.half {
+  width: 22px;
+  height: 22px;
+  transition: rotate 250ms;
+}
+
+:root[data-theme="dark"] .half {
+  rotate: 180deg;
+}
+
+.top .short {
+  display: none;
+}

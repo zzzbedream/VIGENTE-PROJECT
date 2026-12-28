@@ -1,0 +1,60 @@
+/*
+  La portada, en claro y en oscuro.
+
+  Cada color se define una sola vez con light-dark(claro, oscuro). Manda
+  `color-scheme`: por defecto el del aparato, y data-theme si la persona eligio.
+  El cobre es solo del boton y del tramo activo; en la escultura, del ojo.
+*/
+
+:root {
+  color-scheme: light dark;
+
+  --paper: light-dark(#f7f6f2, #161513);
+  --surface: light-dark(#ffffff, #1f1e1b);
+  --ink: light-dark(#161513, #f3f1eb);
+  --soft: light-dark(#57544c, #b5b1a5);
+  --line: light-dark(#dcd9cf, #35332e);
+  --edge: light-dark(#8a867c, #7d7a70);
+  --track: light-dark(#e6e3da, #35332e);
+
+  --copper: light-dark(#9e3d16, #e39069);
+  --copper-hover: light-dark(#83310f, #eda684);
+  --on-copper: light-dark(#ffffff, #161513);
+
+  --status: light-dark(#1a4f8a, #8fb8e8);
+  --healthy: light-dark(#0f6b50, #5cc4a0);
+  --near: light-dark(#945900, #e0a64a);
+  --liquidatable: light-dark(#8e1120, #f08a94);
+  --tier-60: light-dark(#5a6470, #a9b3bf);
+  --tier-75: light-dark(#175778, #7fb8d6);
+  --tier-85: light-dark(#0b3d2e, #7cc4a4);
+
+  /* La escultura: tinta sobre papel, hueso sobre tinta. */
+  --solid-front: light-dark(#161513, #d9d5c9);
+  --solid-top: light-dark(#57544c, #f7f5ef);
+  --solid-side: light-dark(#35322d, #a5a194);
+  --solid-shadow: light-dark(#e9e6dd, #0d0c0b);
+  --plate: light-dark(#ffffff, #161513);
+  --plate-side: light-dark(#dcd9cf, #35332e);
+  --plate-edge: light-dark(#8a867c, #b5b1a5);
+  --eye: light-dark(#e39069, #9e3d16);
+
+  --t-title: clamp(2.375rem, 1.3rem + 3.1vw, 3.5rem);
+  --t-section: clamp(1.75rem, 1.45rem + 1.2vw, 2.25rem);
+  --t-lead: clamp(1.25rem, 1.2rem + 0.25vw, 1.375rem);
+  --t-body: 1.0625rem;
+  --t-label: 1rem;
+  --t-caption: 0.875rem;
+
+  --head: 72px;
+  --gap: 68px;
+  --radius: 4px;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}

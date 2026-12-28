@@ -1,0 +1,33 @@
+/* 6 · Que pone cada uno */
+
+.sides {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px 64px;
+  margin-top: 24px;
+}
+
+.sides p {
+  max-width: 50ch;
+  margin-top: 8px;
+}
+
+.steps-title {
+  margin-top: 36px;
+}
+
+.pilot {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px 48px;
+  margin-top: 16px;
+}
+
+.pilot li {
+  padding-top: 16px;
+  border-top: 2px solid var(--ink);
+}
+
+.pilot p {
+  margin-top: 6px;
+}

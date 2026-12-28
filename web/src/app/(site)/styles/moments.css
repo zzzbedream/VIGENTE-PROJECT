@@ -1,0 +1,79 @@
+/* 3 · Cuatro momentos */
+
+.moments {
+  --step: max(226px, 26vh);
+  margin-top: 40px;
+}
+
+.stage {
+  display: none;
+}
+
+.steps li {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  align-items: center;
+  gap: 40px;
+  padding-block: 32px;
+}
+
+.steps li + li {
+  border-top: 1px solid var(--line);
+}
+
+[data-number]::before {
+  content: attr(data-number);
+  margin-right: 0.6em;
+  color: var(--soft);
+  font-weight: 400;
+}
+
+.steps p {
+  max-width: 48ch;
+  margin-top: 8px;
+}
+
+.steps .links {
+  margin-top: 4px;
+}
+
+.moments[data-live] {
+  display: grid;
+  grid-template-columns: 5fr 6fr;
+  gap: 72px;
+  /* La escultura sobresale de su franja: este aire evita que pise el texto de arriba. */
+  margin-top: 48px;
+}
+
+.moments[data-live] .stage {
+  position: sticky;
+  top: calc((100vh - var(--step)) / 2);
+  display: flex;
+  align-items: center;
+  height: var(--step);
+}
+
+.moments[data-live] .steps li {
+  display: flex;
+  min-height: var(--step);
+  padding-block: 0;
+}
+
+.moments[data-live] .steps .solid {
+  display: none;
+}
+
+.moments[data-live] h3 {
+  color: var(--soft);
+  transition: color 200ms;
+}
+
+.moments[data-live] [data-active] h3 {
+  color: var(--ink);
+}
+
+.note {
+  margin-top: 16px;
+  color: var(--soft);
+  font-size: var(--t-caption);
+}

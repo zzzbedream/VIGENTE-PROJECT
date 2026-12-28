@@ -1,0 +1,52 @@
+/* La escultura */
+
+.solid {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.solid path {
+  stroke-linejoin: round;
+  stroke-width: 0.3;
+}
+
+.solid .front {
+  fill: var(--solid-front);
+  stroke: var(--solid-front);
+}
+
+.solid .top {
+  fill: var(--solid-top);
+  stroke: var(--solid-top);
+}
+
+.solid .side {
+  fill: var(--solid-side);
+  stroke: var(--solid-side);
+}
+
+.solid .shadow {
+  fill: var(--solid-shadow);
+}
+
+.solid .pfront,
+.solid .ptop,
+.solid .pside {
+  fill: var(--plate);
+  stroke: var(--plate-edge);
+  stroke-width: 0.5;
+}
+
+.solid .pside {
+  fill: var(--plate-side);
+}
+
+.solid .eye {
+  fill: var(--eye);
+}
+
+.solid .slit {
+  fill: var(--paper);
+}

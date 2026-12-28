@@ -1,0 +1,58 @@
+/* 2 · Cuando sirve */
+
+.when {
+  padding-bottom: 32px;
+}
+
+.figures {
+  display: grid;
+  align-content: start;
+  gap: 28px;
+}
+
+.figures div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.figures dd {
+  font-size: var(--t-title);
+  font-weight: 620;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.figures dt {
+  margin-top: 4px;
+  color: var(--soft);
+}
+
+/* La barra va de borde a borde y la marca mide 0,12 % de ella: 4,2 de 3.560 millones. */
+.scale {
+  height: 14px;
+  margin-top: 44px;
+  background: var(--track);
+}
+
+.scale i {
+  display: block;
+  width: max(1px, 0.12%);
+  height: 100%;
+  background: var(--ink);
+}
+
+.scale-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 32px;
+  margin-top: 8px;
+  color: var(--soft);
+  font-size: var(--t-caption);
+}
+
+.scale-note .link {
+  color: var(--ink);
+}

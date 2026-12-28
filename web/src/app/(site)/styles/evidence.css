@@ -1,0 +1,31 @@
+/* 5 · Lo comprobado y lo que falta, con el mismo peso */
+
+.ledger {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px 64px;
+  margin-top: 28px;
+}
+
+.ledger h3 {
+  padding-bottom: 14px;
+  border-bottom: 2px solid var(--ink);
+}
+
+.ledger li {
+  padding-block: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.ledger li:last-child {
+  border-bottom: 0;
+}
+
+.ledger b,
+.pilot b {
+  font-weight: 640;
+}
+
+.ledger .links {
+  margin-bottom: -8px;
+}
