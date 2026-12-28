@@ -11,12 +11,9 @@
 > code that implements it and the test (or live testnet transaction) that
 > validates it.*
 
-This document responds directly to the SCF reviewer feedback that
-"key components are underspecified" and "the centralized oracle model
-introduces a single point of trust". It is structured as a STRIDE-style
-analysis of six concrete attack vectors against Vigente Protocol, the
-mitigation we ship, the file that implements it, and the artefact that
-proves it works.
+This document is a STRIDE-style analysis of six concrete attack
+vectors against Vigente Protocol: the mitigation we ship, the file that
+implements it, and the artefact that proves it works.
 
 ## Summary table
 
@@ -111,7 +108,7 @@ allowed = min(cap, per_pool_cap)   // per_pool_cap = available_liquidity / 10
 
 ## 5. Centralized oracle compromise (Vector V2.E5)
 
-**Original SCF reviewer concern.** *"The centralized oracle model introduces a single point of trust for reputation issuance."*
+**Threat.** A single oracle address that can issue reputation is a single point of trust.
 
 **Mitigation.** The `vigente-badge` contract no longer accepts mints from a single oracle Address. Instead it stores `OracleKeys: Vec<BytesN<32>>` (n raw ed25519 pubkeys) and `OracleThreshold: u32` (k). Every mint must include a `Vec<(u32, BytesN<64>)>` with at least k entries, each one a signature over the canonical mint message verifiable against `OracleKeys[index]`. Indices must be unique within a single call (so one oracle cannot vote twice). The nonce is stored as a `UsedNonce(BytesN<32>)` marker after a successful mint and rejected on replay.
 

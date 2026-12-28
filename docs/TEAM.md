@@ -10,9 +10,7 @@ Both hold equity in the project; the founder is the majority shareholder.
 > organisation approved in their sandbox, created by accepting their online terms; nothing has
 > been signed for production.
 
-That is a smaller claim than this document used to make, and it is the accurate one. The SCF
-#41 review flagged execution risk for a solo builder, and the temptation is to answer it with
-an org chart. A reviewer can check the real distribution in ten seconds:
+Anyone can check the real distribution in ten seconds:
 
 ```bash
 git shortlog -sne --all
@@ -61,13 +59,6 @@ a sandbox client exists today; the production client is not built.
 **Compensation:** equity.
 
 ---
-
-## What the grant actually funds on the team side
-
-Not a team that already exists at full capacity — **the hours to build one**. The honest
-version of the response to "solo-developer execution risk" is: the risk is real, the answer so
-far has been to ship verifiable infrastructure rather than argue about it, and the grant pays
-for contributor hours rather than backfilling an org chart.
 
 ## Practices
 
