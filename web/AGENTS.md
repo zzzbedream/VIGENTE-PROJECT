@@ -57,16 +57,21 @@ Package manager note: use PNPM for this app. `vercel.json` uses
 
 ### Pages
 
-- `/` redirects to `/landing`.
-- `/landing` is the current main marketing/product surface. Copy is in
-  `src/app/landing/copy.ts`; visuals include `NetworkCanvas`.
+- `/` and `/landing` redirect to `/es`.
+- `/es`, `/en` and `/pt` are the public site, rendered from
+  `src/app/(site)/[lang]`. Copy is in `src/content/landing/`, one file per
+  language with the same shape; `tests/landing-copy.test.ts` checks it. Styles
+  live in `src/app/(site)/site.css`, where every colour is declared once with
+  `light-dark()`. The sculpture is geometry in `src/lib/solid.ts`.
+- The tools below live in `src/app/(tools)`, with their own root layout (wallet
+  kit, Tailwind) and `noindex`.
 - `/v3` is the end-to-end threshold credit badge demo. It checks/funds a
   Stellar testnet account, scores it with Horizon, mints a v3 badge through the
   server relay, and can generate a PDF badge.
 - `/passport` is a read-only wallet/partner demo. It renders the computed
   Horizon profile plus the live on-chain badge state.
-- `/legacy` and `/onepager` are older demo/pitch surfaces. Treat as preserved
-  compatibility surfaces unless the task targets them.
+- `/onepager` is an archived pitch page. Treat it as preserved unless the task
+  targets it.
 
 ### API Routes
 
@@ -204,7 +209,8 @@ Server-only/protocol:
 - `XLM_USD_PRICE`: conversion price used by Horizon scoring.
 - `ADMIN_SECRET`: legacy admin mint/HMAC secret.
 - `ORACLE_HMAC_SECRET`: older HMAC oracle route secret.
-- `SUPABASE_URL`: server Supabase project URL for waitlist writes.
+- `SUPABASE_URL`: server Supabase project URL for the contact form and the
+  anonymous visit counter. Tables are in `web/supabase/landing.sql`.
 - `SUPABASE_SERVICE_ROLE_KEY`: server-only Supabase service role key; never
   expose this as `NEXT_PUBLIC_*`.
 
@@ -269,8 +275,8 @@ unit tests unless the file is clearly an integration/live script.
 - Use `@/*` imports for `src/*`.
 - Prefer existing visual language: dark, restrained, green accent, compact
   protocol/demo surfaces. Avoid turning internal tools into marketing cards.
-- Landing copy is centralized in `src/app/landing/copy.ts`; change both Spanish
-  and English mirrors when editing public landing messaging.
+- Public copy lives in `src/content/landing/`; change Spanish, English and
+  Portuguese together. The site itself does not use Tailwind or the wallet kit.
 - Wallet connection should flow through `useWalletKit`, not direct wallet-kit
   imports.
 
