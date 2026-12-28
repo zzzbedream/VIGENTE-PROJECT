@@ -55,7 +55,7 @@ The full migration to the threshold flow is **5 concrete steps**:
    - Internally: call `buildSignedMintRequest`, assemble a `Contract(CONTRACT_ID_V2).call("mint", ...)` operation with the threshold signature vector, sign with a relayer keypair (covers gas only), submit via Soroban RPC.
    - The signature vector is passed as `ScVal::Vec` of `ScVal::Tuple(u32, BytesN<64>)`.
 
-3. **Update frontend** ([web/src/app/page.tsx](../../web/src/app/page.tsx)) to call `mint-v2` instead of `mint`. UI shows "3 oracles signed" badge in the success state.
+3. **Update frontend** (`web/src/app/page.tsx`, a page replaced in December 2026) to call `mint-v2` instead of `mint`. UI shows "3 oracles signed" badge in the success state.
 
 4. **Keep the legacy routes alive as deprecated** for two business days post-migration. Add `@deprecated` JSDoc and a console warning. After observing zero usage, delete in a single commit.
 

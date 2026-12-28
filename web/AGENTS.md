@@ -23,35 +23,33 @@ paths.
 
 ## Commands
 
-Run commands from `web/` unless stated otherwise.
+Run commands from the root of the repository, with npm. The only lockfile is
+the `package-lock.json` at the root.
 
 ```bash
-pnpm run dev
-pnpm run build
-pnpm run lint
-pnpm run test:web
-pnpm run test:horizon
-pnpm run test:threshold
-pnpm run test:eligibility
+npm install
+npm run dev
+npm run build
+npm run lint
+npm run test:web -w web
+npm run test:horizon -w web
+npm run test:threshold -w web
+npm run test:eligibility -w web
 ```
 
-Operational scripts:
+Operational scripts, always with `-w web`:
 
 ```bash
-pnpm run setup:mother
-pnpm run setup:oracle-keys
-pnpm run verify
-pnpm run mint:onchain
-pnpm run validate-t1
-pnpm run validate-t2
-pnpm run validate-t3
-pnpm run collect:metrics
-pnpm run kpi:baseline
+npm run setup:mother -w web
+npm run setup:oracle-keys -w web
+npm run verify -w web
+npm run mint:onchain -w web
+npm run validate-t1 -w web
+npm run validate-t2 -w web
+npm run validate-t3 -w web
+npm run collect:metrics -w web
+npm run kpi:baseline -w web
 ```
-
-Package manager note: use PNPM for this app. `vercel.json` uses
-`pnpm install` and `pnpm run build`; keep `web/package.json` and
-`web/pnpm-lock.yaml` in sync. Do not regenerate `web/package-lock.json`.
 
 ## Important Routes
 
@@ -138,7 +136,7 @@ Package manager note: use PNPM for this app. `vercel.json` uses
   - `ORACLE_COUNT = 5`, `ORACLE_THRESHOLD = 3`.
   - Canonical message must match the Soroban contract byte-for-byte:
     `borrower.to_xdr || score u32 BE || expiration u64 BE || accountAgeDays u32 BE || nonce`.
-  - If changing this file, run `pnpm run test:threshold` and preserve
+  - If changing this file, run `npm run test:threshold -w web` and preserve
     `tests/xdr-parity.test.ts` expectations.
   - Production keys should come from `VIGENTE_ORACLE_SEEDS_HEX`; otherwise the
     service generates ephemeral keys that will not match on-chain pubkeys.
@@ -200,7 +198,7 @@ Server-only/protocol:
 - `RPC_URL`: server Soroban RPC URL.
 - `NETWORK_PASSPHRASE`: server network passphrase.
 - `VIGENTE_MOTHER_SECRET`: mother account secret used by `/api/mint-v3`.
-- `VIGENTE_MOTHER_PUBKEY`: written by `pnpm run setup:mother`.
+- `VIGENTE_MOTHER_PUBKEY`: written by `npm run setup:mother -w web`.
 - `VIGENTE_ORACLE_SEEDS_HEX`: five comma-separated 32-byte hex seeds for
   deterministic oracle keys.
 - `VIGENTE_WEBHOOK_SECRET`: secret for server-to-server guarded endpoints.
@@ -253,15 +251,15 @@ write `.env.local`; inspect changes before staging.
 
 Prefer the narrowest test that covers the touched behavior:
 
-- Scoring changes: `pnpm run test:horizon` and, if pure scoring changes are
-  broad, `pnpm run test:web`.
-- Threshold/oracle/mint payload changes: `pnpm run test:threshold`.
-- Eligibility policy changes: `pnpm run test:eligibility`.
-- UI or route changes: `pnpm run lint` plus manual/dev-server verification when
+- Scoring changes: `npm run test:horizon -w web` and, if pure scoring changes are
+  broad, `npm run test:web -w web`.
+- Threshold/oracle/mint payload changes: `npm run test:threshold -w web`.
+- Eligibility policy changes: `npm run test:eligibility -w web`.
+- UI or route changes: `npm run lint` plus manual/dev-server verification when
   practical.
 - Contract parity changes: do not skip `tests/xdr-parity.test.ts`; it protects
   the byte layout shared with Soroban.
-- Build/config changes: `pnpm run build`.
+- Build/config changes: `npm run build`.
 
 The tests are intentionally offline where possible. Do not add network calls to
 unit tests unless the file is clearly an integration/live script.
@@ -296,8 +294,9 @@ behavior.
 
 ## Deployment Notes
 
-- `vercel.json` sets `buildCommand: pnpm run build`, `installCommand: pnpm install`,
-  framework `nextjs`, region `iad1`, and API max duration 30s.
+- Two Vercel files: the one at the root of the repository installs and builds
+  with npm; `web/vercel.json` does it with pnpm and sets the API max duration to
+  30s. Both use framework `nextjs` and region `iad1`.
 - `next.config.ts` enables React Compiler and caps build workers/Turbopack memory.
 - Security headers and CSP are emitted through `next.config.ts`.
 

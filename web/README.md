@@ -1,36 +1,52 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Website
 
-## Getting Started
+The public site of [Vigente Protocol](../README.md), in Spanish, English and Portuguese, and two small
+tools that read and issue reputation badges on Stellar testnet. Next.js, no database needed to run it.
 
-First, run the development server:
+## Run it
+
+From the root of the repository, with Node 20 or later:
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000. The site works without any settings. The tools and the contact form need
+some: copy `web/.env.local.example` to `web/.env.local` and fill in what you use. That file is never
+committed.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## What is where
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Address | What it is | Code |
+|---|---|---|
+| `/es`, `/en`, `/pt` | The site. `/` leads to Spanish | `src/app/(site)/`, `src/components/site/` |
+| `/passport` | Reads the reputation of any testnet account | `src/app/(tools)/passport/` |
+| `/v3` | Calculates a score and issues a badge on testnet | `src/app/(tools)/v3/` |
+| `/api/oracle/score-onchain` | The score of an account, from its public history | `src/services/horizon-scoring.ts` |
+| `/api/mint-v3` | Signs a score and issues the badge. The server decides the score, not the caller | `src/services/mint-inputs.ts` |
+| `/api/contact`, `/api/event` | The form, and a count of visits without cookies or personal data | `src/lib/contact.ts` |
 
-## Learn More
+The texts are in `src/content/landing/`, one file per language with the same shape. The sculpture is
+drawn from plain geometry in `src/lib/solid.ts`. The loan example uses the same formula as the contract,
+in `src/lib/health.ts`.
 
-To learn more about Next.js, take a look at the following resources:
+## Before you send a change
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+From the root of the repository:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm run test:web -w web
+npm run lint
+npm run build
+```
 
-## Deploy on Vercel
+Lint still reports problems in the older tools and scripts, and none in the site. Please do not add
+new ones.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The tests check, among other things, that the three languages have the same pieces, that the page
+says what is missing, that a request that was not saved is never reported as sent, and that no route
+takes a score from the caller.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The tables for the form are in `supabase/landing.sql`. Without them the form shows an error and gives an
+e-mail address instead.
