@@ -4,7 +4,7 @@
  * Que es y que NO es:
  *   - Es el unico camino que ESCRIBE transacciones reales de deposito, prestamo,
  *     repago y liquidacion. Hasta ahora eso solo existia como comandos CLI sueltos
- *     en audit/07, audit/08 y docs/DEMO_INTERNAL_RUNBOOK.md.
+ *     en audit/07 y audit/08.
  *   - NO es un test unitario. Si falla, falla contra la red, y eso es el resultado.
  *
  * Principio: un error exacto vale tanto como un exito. Nada se traga, nada se
