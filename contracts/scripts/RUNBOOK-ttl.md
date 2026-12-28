@@ -22,8 +22,11 @@ testing kept working while a real integration would have failed.
 | badge | `CDLLO7QEPX2FGOF4VVEV7ISD7PL6FGEBO4N7XMGSIPVULOW43DZRHWVD` | Every controller path reads it. Expired once. |
 | pool | `CDYUHA3TPDCAP5FAJMVPMFDW35ZCPSUV2ND2K2G5EB3QYMUDERKPHNUI` | Our isolated Blend pool |
 | aggregator | `CCG6EAGO3VJIEP6DCY3WTNCNO4KCBQM2D6TXSAFOFRV67ZSBBXX2FQH4` | Sits in the pool immutable oracle slot |
-| controller | see the canonical table in the root `README.md` | Active instance |
-| controller-prev | idem | Published evidence links to it, and it still holds locked collateral (N-01) |
+| aggregator-bonds | `CCJK4TIJYOR7FIIAP5GDI6K76JVJBU35JH3TIJCHATSUZV4IA7LHYVS4` | Prices CETES and the peso for the slot |
+| controller | `CCQDYAINLCBYBVMU4TAESACSMX4KTMSK3UFTHYIOLBIFBFPF2LCYNYJ6` | v4, active, lends USDC |
+| controller-mxn | `CARG2RUNATN53FU6AGIWD2UE4ZPOUOLNUDIUECO3DSZMUNBYUEOAXT7G` | v4, active, lends the peso token |
+| controller-v3 | `CAH2BHAEBYUCVQ4UQGNZKCLDD2KLP7GY3F2PWMNMXOZ7S54WLHG3C75W` | Still holds test positions |
+| controller-v2 | `CCZNOV65BYYMJP35CJDBRSUE5S6HRAW4R2MCB7LY4SVOXOHJKWK7OCLJ` | Published evidence links to it, and it still holds locked collateral (N-01) |
 
 Keep this list in sync with `WATCHED` in `web/scripts/ttl-check.ts` whenever a contract is
 redeployed. That array is the source of truth for the keeper.

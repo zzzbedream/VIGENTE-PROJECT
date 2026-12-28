@@ -65,7 +65,7 @@ From our internal review. The [register](../audit/12_FINDINGS_CLOSED.md) has the
 | **M-07**, single-key admin | Medium | One key administers the pool, the feed and the controllers; another one administers the badge and can replace its signers | Admin keys held by more than one person |
 | Cap in `sweep_interest` | Medium | It uses the wrong scale, so a third party could pay users' pool debt with their own money while our books still show it, and block repayments. No funds can be taken out | A new version of the controller |
 | Tiers against the pool's factors | Not rated | The limits are checked against one global maximum, not against what the pool accepts for each asset. A top-tier loan against bonds could leave our position at the pool's edge | A new version of the controller |
-| **M-01**, storage expiry | Medium, half closed | Contract storage is extended to April 2027, by hand | A scheduled job with an owner |
+| **M-01**, storage expiry | Medium, half closed | Contract storage on Stellar expires unless someone extends it. A weekly job checks the contracts in use and opens an issue below 30 days; extending them is by hand. Today they expire between February and April 2027 | Extending them without depending on one person |
 | **M-05**, reproducible builds | Medium, half closed | Binaries match a rebuild on the machine that built them, not on others | The same result on any machine |
 
 ## Settings that are weaker on testnet

@@ -31,9 +31,12 @@ const MIN_DAYS = Number(process.env.TTL_MIN_DAYS || 30);
 const SECONDS_PER_LEDGER = 5;
 
 /**
- * Every instance whose expiry would break the pilot. The previous controller is
- * included on purpose: published evidence still links to it, and 10 XLM remain
- * locked in it (N-01), so letting it archive would break both.
+ * Every instance whose expiry would break the pilot. The two earlier controllers
+ * are included on purpose: published evidence still links to them, one holds test
+ * positions and the other has 10 XLM locked in it (N-01).
+ *
+ * Not here, on purpose: the feed of our test vault share (CDZN6GYU…), which has no
+ * price today and which nothing else reads.
  */
 const WATCHED: ReadonlyArray<{ name: string; id: string; note: string }> = [
   {
@@ -52,12 +55,27 @@ const WATCHED: ReadonlyArray<{ name: string; id: string; note: string }> = [
     note: "SEP-40 feed in the pool immutable oracle slot",
   },
   {
-    name: "controller",
-    id: "CAH2BHAEBYUCVQ4UQGNZKCLDD2KLP7GY3F2PWMNMXOZ7S54WLHG3C75W",
-    note: "active",
+    name: "aggregator-bonds",
+    id: "CCJK4TIJYOR7FIIAP5GDI6K76JVJBU35JH3TIJCHATSUZV4IA7LHYVS4",
+    note: "prices CETES and the peso for the slot",
   },
   {
-    name: "controller-prev",
+    name: "controller",
+    id: "CCQDYAINLCBYBVMU4TAESACSMX4KTMSK3UFTHYIOLBIFBFPF2LCYNYJ6",
+    note: "v4, active, lends USDC",
+  },
+  {
+    name: "controller-mxn",
+    id: "CARG2RUNATN53FU6AGIWD2UE4ZPOUOLNUDIUECO3DSZMUNBYUEOAXT7G",
+    note: "v4, active, lends the peso token",
+  },
+  {
+    name: "controller-v3",
+    id: "CAH2BHAEBYUCVQ4UQGNZKCLDD2KLP7GY3F2PWMNMXOZ7S54WLHG3C75W",
+    note: "superseded, still holds test positions",
+  },
+  {
+    name: "controller-v2",
     id: "CCZNOV65BYYMJP35CJDBRSUE5S6HRAW4R2MCB7LY4SVOXOHJKWK7OCLJ",
     note: "superseded, still holds locked collateral (N-01)",
   },
