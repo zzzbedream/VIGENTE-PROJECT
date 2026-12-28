@@ -29,8 +29,7 @@ No other AI services were used in code generation or documentation drafting.
 The following documentation was drafted with significant Claude assistance:
 
 - `README.md` — initial outlines and section drafting
-- `RESUBMISSION_FEEDBACK.md` — structure and prose *(since superseded and moved out of the public tree)*
-- `TRANCHE_1_DELIVERABLES.md`, `TRANCHE_2_DELIVERABLES.md`, `TRANCHE_3_DELIVERABLES.md` *(superseded by the current submission; moved out of the public tree)*
+- Planning documents of May 2026 — structure and prose *(superseded; no longer in the public tree)*
 - `docs/ARCHITECTURE.md` — diagrams and prose
 - `BUSINESS_PLAN.md` *(pre-pivot; moved out of the public tree)*
 - This document (`AI_DISCLOSURE.md`)
@@ -80,7 +79,7 @@ To prevent any ambiguity, AI was explicitly **not** used for:
 
 - Forging or fabricating any partnership, integration, or metric
 - Generating fake commit history or fake activity
-- Producing audit reports (no audit has occurred yet; audit funded separately via SCF Audit Bank pathway)
+- Producing audit reports (no external audit has occurred yet)
 - Synthesizing identity verification or KYC data
 - Authoring legal documents (LICENSE is a standard MIT text, not AI-generated)
 
@@ -128,8 +127,8 @@ collateralized credit. In that period AI assistance (Claude, via Claude Code) we
 
 **Documentation — higher than the ~70% in §5.** Drafted with heavy AI assistance:
 `audit/07_OWN_POOL_EVIDENCE.md`, `audit/08_POOL_ACTIVATION.md`, `audit/09_RAMP_CONNECTIVITY.md`,
-the current `README.md`, `docs/ARQUITECTURA_INTERNA.md`, the tranche deliverables in their present
-form, and the landing copy in `web/src/app/landing/copy.ts`.
+the `README.md` of that date, the internal architecture notes, the planning documents, and the copy
+of the landing page.
 
 **Code — comparable to or above the ~50% in §5.** AI-assisted work includes the non-custodial
 hardening of `contracts/margin-controller` (pause semantics, LTV floor, grace window, two-step

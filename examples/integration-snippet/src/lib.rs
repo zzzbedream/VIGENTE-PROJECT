@@ -5,9 +5,8 @@
 //! the two calls in `try_borrow` into your contract and replace the body
 //! with your pool logic.
 //!
-//! The production-grade version of this pattern lives in
-//! `contracts/reference-vault/src/lib.rs` (score-tiered limits, first-loan
-//! throttle, slash cascade) with full integration tests.
+//! For a complete contract that reads the badge (limits by score,
+//! liquidation, defaults), see `contracts/margin-controller/src/lib.rs`.
 //!
 //! Interface reference: `contracts/vigente-badge/INTERFACE.md`
 //! Testnet contract: CDLLO7QEPX2FGOF4VVEV7ISD7PL6FGEBO4N7XMGSIPVULOW43DZRHWVD

@@ -1,64 +1,48 @@
-# Documentation index
+# Documentation
 
-Everything here describes **what Vigente is today**: non-custodial collateralized credit,
-where a reputation badge prices each borrower's LTV, in front of our own isolated Blend pool.
-Documents that described earlier versions of the product were retired rather than left to
-contradict the current ones — see *What is not here* at the bottom.
+Start with the [README](../README.md). This index has the rest.
 
-For evidence over explanation, start with the [`audit/`](../audit/) reports, not this folder.
+## Current
+
+| Document | What it answers |
+|---|---|
+| [Status](STATUS.md) | What works, what is missing, which findings are open |
+| [Architecture](ARCHITECTURE.md) | How the pieces fit, and what is trusted |
+| [Deployments](DEPLOYMENTS.md) | Every address, version and published transaction |
+| [Open testnet plan](OPEN_TESTNET_SPRINT.md) | What is being built now, how each part is accepted, and the changelog |
+| [Market](MARKET_ANALYSIS.md) | What we measured about lending against bonds on Stellar |
+| [Team](TEAM.md) | Who does what |
+| [AI disclosure](AI_DISCLOSURE.md) | Which parts were made with AI assistance |
+
+## For integrators
+
+| Document | What it answers |
+|---|---|
+| [Controller guide](../contracts/margin-controller/README.md) | Functions, limits, liquidation and error codes |
+| [Badge interface](../contracts/vigente-badge/INTERFACE.md) | How to read a score from a contract or from TypeScript |
+| [Example](../examples/integration-snippet/) | A contract that reads the badge, with tests |
+| [ABI of the badge](integration/abi-v3.json) | For client generators |
+| [Proposed standard](integration/sep-draft-credit-attestation.md) | Draft of a common interface for credit attestations |
 
 ## Security
 
 | Document | What it answers |
 |---|---|
-| [../audit/10_SECURITY_REVIEW_REPORT.md](../audit/10_SECURITY_REVIEW_REPORT.md) | The complete findings register for the isolated pool and the SEP-40 aggregator — and, first, the statement that the review was **internal, not an independent audit** |
-| [../audit/11_POSTMORTEM.md](../audit/11_POSTMORTEM.md) | Post-mortem of the 2026 Blend pool incidents (YieldBlox oracle manipulation, Comet backstop token) and of our own critical findings, with the process changes |
-| [qms/INCIDENT_LOG.md](qms/INCIDENT_LOG.md) | Every incident, ours or upstream, with severity, root cause and status |
+| [Findings register](../audit/12_FINDINGS_CLOSED.md) | What was found, what is fixed and what is still open. The top of the file is current |
+| [Review report](../audit/10_SECURITY_REVIEW_REPORT.md) | The full internal review of September 2026 |
+| [Post-mortem](../audit/11_POSTMORTEM.md) | The 2026 incidents on Blend, our own critical findings, and what changed |
+| [Incident log](qms/INCIDENT_LOG.md) | Every incident, with its cause and status |
 
-## Architecture
+## Records
 
-| Document | What it answers |
+Kept as they were written, with the addresses and figures of their date.
+
+| Document | Date |
 |---|---|
-| [ARCHITECTURE.md](ARCHITECTURE.md) | How the system fits together and why Soroban |
-| [ARQUITECTURA_INTERNA.md](ARQUITECTURA_INTERNA.md) | Contract-level internals (Spanish) |
-| [THREAT_MODEL.md](THREAT_MODEL.md) | Attack surfaces and mitigations, each linked to code or a test |
-| [design/REPAYMENT_INTERCEPTION.md](design/REPAYMENT_INTERCEPTION.md) | Design sketch — **not implemented**, post-grant |
-
-## Grant submission
-
-| Document | What it answers |
-|---|---|
-| [AI_DISCLOSURE.md](AI_DISCLOSURE.md) | Full disclosure of AI-assisted work, as SCF Open Track requires |
-| [TEAM.md](TEAM.md) | Who does what |
-| [MARKET_ANALYSIS.md](MARKET_ANALYSIS.md) | Whether anyone else on Stellar is doing this (June 2026 research) |
-
-## Integration
-
-| Document | What it answers |
-|---|---|
-| [integration/sep-draft-credit-attestation.md](integration/sep-draft-credit-attestation.md) | Proposed SEP for a credit attestation interface |
-| [integration/abi-v3.json](integration/abi-v3.json) | ABI of the deployed badge contract |
-
-## Quality system (`qms/`)
-
-Verifiable client-protection and impact standards, written so a funder or an integrating
-protocol can audit that the project protects the end user. Start at [qms/README.md](qms/README.md).
-
-## Engineering records
-
-- [notes/](notes/) — dated acceptance records for the threshold oracle and badge. Two of them
-  are cited as evidence from `THREAT_MODEL.md`.
-- [traction/](traction/) — June 2026 metrics snapshot. Read [traction/README.md](traction/README.md)
-  first: the "real metrics" file is deliberately empty.
-
-## What is not here, and why
-
-The business plan, the PRD and the management roadmap described the **pre-pivot** product: a
-credit-signal oracle sold to third parties, with a Chilean payment-processor go-to-market.
-Keeping them public meant shipping documents that contradicted the product and the landing
-page, so they were moved out of the public tree on 2026-08-16.
-
-Nothing was destroyed: they remain in the working copy under `docs/private/superseded/` and in
-this repository's git history.
-
-The current roadmap lives in the [root README](../README.md), section *Status and roadmap*.
+| [Our own pool](../audit/07_OWN_POOL_EVIDENCE.md) and [its activation](../audit/08_POOL_ACTIVATION.md), in Spanish | July and August 2026 |
+| [Sandbox ramp](../audit/09_RAMP_CONNECTIVITY.md), in Spanish | August 2026 |
+| [Threat model](THREAT_MODEL.md) of the first design | May to August 2026 |
+| [Quality system](qms/README.md), in Spanish | June 2026 |
+| [Repayment interception](design/REPAYMENT_INTERCEPTION.md), a design that was not built | June 2026 |
+| [Engineering notes](notes/) on the badge and its signatures | May 2026 |
+| [Early metrics](traction/README.md) | June 2026 |

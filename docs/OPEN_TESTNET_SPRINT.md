@@ -44,8 +44,8 @@ this sprint gives them something to test.
 | new loans | can be opened again; one ran on 28 December | changelog #1 |
 | onboarding | a new account gets a badge at the entry tier (60 % LTV). It has no way to get test CETES on its own yet | `get_min_wallet_age` on the badge; the mint in changelog #1 |
 | scoring | the server computes the score and the account age; what the client sends is ignored | commit `5620466`; the mint in changelog #1 |
-| reputation loop | repaying a loan does not change the score yet | README, "What does not exist yet" |
-| integration | no SDK, example or guide; deposit, borrow and repay are contract calls | README |
+| reputation loop | repaying a loan does not change the score yet | [status](STATUS.md) |
+| integration | a guide to the contract and an example that reads the score. No SDK: deposit, borrow and repay are contract calls | [controller guide](../contracts/margin-controller/README.md) |
 
 ## What the sprint adds
 
@@ -178,7 +178,7 @@ stellar contract invoke --id $BADGE --network testnet --source-account <YOUR_ACC
   --send=no -- get_min_wallet_age
 ```
 
-Addresses of every live contract: the table at the top of the [README](../README.md).
+Addresses of every live contract: [deployments](DEPLOYMENTS.md).
 
 ## Changelog
 

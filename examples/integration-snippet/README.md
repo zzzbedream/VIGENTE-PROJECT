@@ -1,7 +1,6 @@
-# Example: consuming the Vigente Credit Oracle from your Soroban contract
+# Example: read a borrower's score from your Soroban contract
 
-Minimal, compilable example of gating a credit decision on a borrower's
-Vigente badge via cross-contract calls. Two reads is all it takes:
+A small contract that decides on a loan with the borrower's badge. It takes two reads:
 
 ```rust
 #[contractclient(name = "BadgeClient")]
@@ -20,25 +19,21 @@ let score = badge.get_score(&borrower).unwrap_or(0);
 
 ```bash
 cd examples/integration-snippet
-cargo test          # 2 tests: score-scaled approval + default rejection
+cargo test          # 2 tests: approval scaled by score, and refusal after a default
 ```
 
-## Point it at the live testnet oracle
-
-The badge contract on Stellar testnet:
+## Point it at the badge on testnet
 
 ```
 CDLLO7QEPX2FGOF4VVEV7ISD7PL6FGEBO4N7XMGSIPVULOW43DZRHWVD
 ```
 
-Build, deploy your consumer, then `initialize` it with that address. Full
-interface documentation (all six read functions, types, trust model,
-versioning policy): [`contracts/vigente-badge/INTERFACE.md`](../../contracts/vigente-badge/INTERFACE.md).
+Build and deploy your contract, then `initialize` it with that address. Every read function, the
+types and what you trust when you read a score:
+[`contracts/vigente-badge/INTERFACE.md`](../../contracts/vigente-badge/INTERFACE.md).
 
-For a production-grade consumer — score-tiered limits, first-loan
-throttling, slash cascade on liquidation — read
-[`contracts/reference-vault/`](../../archive/reference-vault/), which runs
-this exact pattern with full integration tests.
+For a complete contract that reads the badge, with limits by score, liquidation and defaults, see
+[`contracts/margin-controller`](../../contracts/margin-controller/), which runs on testnet.
 
-No permission, registration, or token is needed to read the oracle. That is
-the point of a credit primitive.
+Reading needs no permission, registration or token. This is an example, not audited code: do not put
+real money behind it.
