@@ -161,4 +161,4 @@ stellar.org/blog (DeFi on Stellar; Protocol 25 X-Ray; 5 Real-World ZK Use
 Cases / Nethermind Risc Zero) · SCF Handbook (stellar.gitbook.io) ·
 communityfund.stellar.org/projects (Laina) · human.tech, Gitcoin Passport,
 Trusta Labs (cross-chain Sybil comparables). Vigente artifacts: see
-[SCF_REBUTTAL.md](SCF_REBUTTAL.md) and [INTERFACE.md](../contracts/vigente-badge/INTERFACE.md).*
+[INTERFACE.md](../contracts/vigente-badge/INTERFACE.md).*

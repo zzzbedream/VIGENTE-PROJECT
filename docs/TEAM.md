@@ -39,7 +39,7 @@ direction.
 
 **Background:**
 - Self-taught full-stack engineer focused on Rust, TypeScript and blockchain.
-- Built Vigente from inception — hackathon MVP through the current resubmission.
+- Built Vigente from inception — from the hackathon MVP to the current testnet deployment.
 
 **Verifiable:** primary git author across `contracts/`, `web/` and `docs/`. The deployed
 contracts, the isolated Blend pool and the credit cycle in

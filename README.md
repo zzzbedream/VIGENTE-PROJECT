@@ -79,7 +79,7 @@ ours, because the binary in the slot predates accrual pricing and cannot be repl
 **The source tree is ahead of v4.** Reporting an issuer freeze and covering recorded bad debt
 are written and tested, and not deployed.
 
-> **Reading older documents.** `audit/` and `docs/SCF_REBUTTAL.md` cite `CCZNOV65…` on
+> **Reading older documents.** The documents in `audit/` cite `CCZNOV65…` on
 > purpose: that is where those measurements were actually taken, and rewriting them would
 > falsify the record. An address in an audit document is evidence of where something was
 > measured, not a claim about what is active today. For what is active today, this table
@@ -268,7 +268,7 @@ npm run validate-t1     # JSON status report for reviewers
 evidence above and in [`audit/08_POOL_ACTIVATION.md`](audit/08_POOL_ACTIVATION.md). Collateral
 pricing on testnet is back since 28 December 2026, and new loans can be opened.
 
-Built since this section was first written, without funding: proportional liquidation,
+Built since this section was first written: proportional liquidation,
 per-user caps, custody property tests, the first tokenized asset listed and priced, and a
 sandbox ramp client. Still ahead, in order: **an open testnet** (in progress) — an outside
 developer gets a test badge and test collateral, borrows and repays using only a public guide

@@ -28,7 +28,6 @@ For evidence over explanation, start with the [`audit/`](../audit/) reports, not
 
 | Document | What it answers |
 |---|---|
-| [SCF_REBUTTAL.md](SCF_REBUTTAL.md) | Every rejection point from the prior panel, answered with transactions and commits |
 | [AI_DISCLOSURE.md](AI_DISCLOSURE.md) | Full disclosure of AI-assisted work, as SCF Open Track requires |
 | [TEAM.md](TEAM.md) | Who does what, and what is not funded |
 | [MARKET_ANALYSIS.md](MARKET_ANALYSIS.md) | Whether anyone else on Stellar is doing this (June 2026 research) |
