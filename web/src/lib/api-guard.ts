@@ -26,7 +26,7 @@ import { logger } from "@/lib/logger";
 
 const WEBHOOK_SECRET = process.env.VIGENTE_WEBHOOK_SECRET ?? "";
 const SITE_ORIGIN = (
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://vigente-hackathon-final.vercel.app"
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://vigenteprotocol.tech"
 ).replace(/\/$/, "");
 
 interface Bucket {
@@ -63,6 +63,9 @@ export interface GuardOptions {
   limit?: number;
   /** Window length in ms. Default 60_000. */
   windowMs?: number;
+  /** Separate counter for a route, so page-view pings cannot use up the
+   * contact form's allowance. Routes without a scope share one counter. */
+  scope?: string;
 }
 
 /**
@@ -77,6 +80,7 @@ export function guardApiRequest(
     allowSameOrigin = true,
     limit = DEFAULT_LIMIT,
     windowMs = DEFAULT_WINDOW_MS,
+    scope = "",
   } = opts;
 
   // 1. Webhook gate
@@ -93,14 +97,14 @@ export function guardApiRequest(
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  // 3. Rate limit by IP
-  const ip = getClientIp(req);
+  // 3. Rate limit by route scope and IP
+  const key = `${scope}|${getClientIp(req)}`;
   const now = Date.now();
   sweepStale(now);
 
-  const bucket = BUCKETS.get(ip);
+  const bucket = BUCKETS.get(key);
   if (!bucket || now > bucket.resetAt) {
-    BUCKETS.set(ip, { count: 1, resetAt: now + windowMs });
+    BUCKETS.set(key, { count: 1, resetAt: now + windowMs });
     return null;
   }
 
