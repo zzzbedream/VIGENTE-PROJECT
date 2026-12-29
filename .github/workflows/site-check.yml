@@ -26,7 +26,9 @@ jobs:
     steps:
       - name: The database behind the form answers
         run: |
-          curl --fail --silent --show-error --output /dev/null \
-            --write-out 'HTTP %{http_code}\n' \
+          code=$(curl --silent --show-error --output /dev/null --write-out '%{http_code}' \
             --max-time 30 --retry 3 --retry-delay 20 --retry-all-errors \
-            https://vigenteprotocol.tech/api/ping
+            https://vigenteprotocol.tech/api/ping) || true
+          echo "HTTP $code"
+          # Exactly 204: a redirect or a parked domain also answers without an error.
+          [ "$code" = "204" ]
