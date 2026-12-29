@@ -26,6 +26,7 @@ committed.
 | `/api/oracle/score-onchain` | The score of an account, from its public history | `src/services/horizon-scoring.ts` |
 | `/api/mint-v3` | Signs a score and issues the badge. The server decides the score, not the caller | `src/services/mint-inputs.ts` |
 | `/api/contact`, `/api/event` | The form, and a count of visits without cookies or personal data | `src/lib/contact.ts` |
+| `/api/ping` | Says whether the database behind the form answers | `src/app/api/ping/route.ts` |
 
 The texts are in `src/content/landing/`, one file per language with the same shape. The sculpture is
 drawn from plain geometry in `src/lib/solid.ts`. The loan example uses the same formula as the contract,
@@ -49,4 +50,6 @@ says what is missing, that a request that was not saved is never reported as sen
 takes a score from the caller.
 
 The tables for the form are in `supabase/landing.sql`. Without them the form shows an error and gives an
-e-mail address instead.
+e-mail address instead. A scheduled job reads them four times a day
+([site-check.yml](../.github/workflows/site-check.yml)), because Supabase pauses free projects that nobody
+uses.

@@ -8,7 +8,7 @@
 
 import { beforeEach, test } from "node:test";
 import assert from "node:assert/strict";
-import { handleContact, handleEvent } from "../src/lib/contact";
+import { handleContact, handleEvent, handlePing } from "../src/lib/contact";
 import { parseContact, type ContactRequest } from "../src/lib/contact-parse";
 import { __testing, guardApiRequest } from "../src/lib/api-guard";
 
@@ -114,6 +114,32 @@ test("solo se cuentan los eventos conocidos, y nunca con datos de la persona", a
     204,
   );
   assert.deepEqual(saved, [{ event: "proof", detail: "deposit", lang: "pt" }]);
+});
+
+const ping = () => new Request("https://vigenteprotocol.tech/api/ping");
+
+test("la revision contesta bien solo si la base contesto", async () => {
+  let reads = 0;
+  const response = await handlePing(ping(), async () => void reads++);
+
+  assert.equal(response.status, 204);
+  assert.equal(reads, 1);
+});
+
+test("si la base no contesta, la revision falla y no cuenta por que", async () => {
+  const response = await handlePing(ping(), async () => {
+    throw new Error("proyecto en pausa");
+  });
+
+  assert.equal(response.status, 503);
+  assert.ok(!(await response.text()).includes("pausa"), "no filtra el detalle");
+});
+
+test("la revision tiene un limite: no sirve para cansar la base", async () => {
+  for (let i = 0; i < 10; i++) {
+    assert.equal((await handlePing(ping(), async () => {})).status, 204);
+  }
+  assert.equal((await handlePing(ping(), async () => {})).status, 429);
 });
 
 test("cada ruta lleva su propia cuenta de pedidos", () => {

@@ -42,6 +42,22 @@ export async function handleContact(
   }
 }
 
+/** Dice si la base contesta. Nunca cuanto hay guardado ni por que fallo. */
+export async function handlePing(
+  request: Request,
+  read: () => Promise<void>,
+): Promise<NextResponse> {
+  const blocked = guardApiRequest(request, { limit: 10, scope: "ping" });
+  if (blocked) return blocked;
+
+  try {
+    await read();
+    return new NextResponse(null, { status: 204 });
+  } catch (err) {
+    return genericErrorResponse("ping", err, 503);
+  }
+}
+
 const EVENTS = ["visit", "cta", "proof", "simulator", "sent"] as const;
 const DETAIL_RE = /^[\w-]{1,40}$/;
 
